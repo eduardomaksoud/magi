@@ -4,68 +4,105 @@ Generated: None
 
 ## Data Sources by Element
 
-### ICON-SOLAR (icon)
-**Description**: Display a solar energy icon with a circular sun and radiating rays, using vibrant accent color #FFC107 to symbolize solar power.
-
-_No web sources used for this element._
-
----
-
-### ICON-WIND (icon)
-**Description**: Render a wind energy icon featuring smooth, curving paths with round linecaps, representing wind flow with the color #2196F3.
-
-_No web sources used for this element._
-
----
-
-### ICON-HYDRO (icon)
-**Description**: Depict a hydro energy icon using a smooth, enclosed path that symbolizes flowing water, highlighted with the color #FF5722.
-
-_No web sources used for this element._
-
----
-
-### CHART-GROWTH-TREND (chart)
-**Description**: Illustrate the growth trend of renewable energy usage and capacity from 2010 to 2023 using a smooth, curved line graph with marked data points.
+### CHART-1 (chart)
+**Description**: Line chart showing global renewable energy capacity growth from 2010 to 2023
 
 **CSV Data Files**:
 - renewable_energy_growth.csv
-- covid_vaccination_rates.csv
+- global_temperature_anomaly.csv
 - ai_adoption_by_industry.csv
 
 **Web Sources** (5):
-1. **Visualized: Renewable Energy Capacity Through Time (2000–2023)** (decarbonization.visualcapitalist.com)
-   - https://decarbonization.visualcapitalist.com/visualized-renewable-energy-capacity-through-time-2000-2023/
-2. **A Decade of Growth in Solar and Wind Power: Trends Across the U.S.** (climatecentral.org)
-   - https://www.climatecentral.org/report/solar-and-wind-power-2024
-3. **Visualized: Renewable Energy Capacity Through Time (2000–2023)** (visualcapitalist.com)
-   - https://www.visualcapitalist.com/sp/visualized-renewable-energy-capacity-through-time-2000-2023/
-4. **Record-Breaking Annual Growth in Renewable Power Capacity** (irena.org)
-   - https://www.irena.org/News/pressreleases/2025/Mar/Record-Breaking-Annual-Growth-in-Renewable-Power-Capacity
-5. **Global Renewable Energy Capacity Growth Line Chart** (freechartmaker.com)
-   - https://www.freechartmaker.com/global-renewable-energy-capacity-growth-line-chart/linesample-29
-
----
-
-### TIMELINE-MILESTONES (timeline)
-**Description**: Present a timeline highlighting key renewable energy policy milestones and technological breakthroughs from 2010 to 2023, providing context and impact descriptions.
-
-**CSV Data Files**:
-- renewable_energy_growth.csv
-- covid_vaccination_rates.csv
-- ai_adoption_by_industry.csv
-
-**Web Sources** (5):
-1. **[PDF] Renewable energy highlights, July 2025 - IRENA** (irena.org)
+1. **Five key facts behind a record breaking year for renewable energy** (altenerg.com)
+   - https://www.altenerg.com/back_issues/story.php?sid=3618
+2. **[PDF] Renewable Energy Capacity Statistics 2025 - Rinnovabili.it** (rinnovabili.it)
+   - https://www.rinnovabili.it/wp-content/uploads/2025/07/IRENA-RENEWABLE-CAPACITY-STATISTICS-2025.pdf
+3. **Renewable electricity – Renewables 2025 – Analysis - IEA** (iea.org)
+   - https://www.iea.org/reports/renewables-2025/renewable-electricity
+4. **[PDF] Renewable energy highlights, July 2025 - IRENA** (irena.org)
    - https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Jul/IRENA_DAT_Renewable_energy_highlights_2025.pdf
-2. **Renewable electricity generation by technology, 2010-2025 - IEA** (iea.org)
-   - https://www.iea.org/data-and-statistics/charts/renewable-electricity-generation-by-technology-2010-2025
-3. **Renewable Energy Statistics 2025 - YouTube** (youtube.com)
-   - https://www.youtube.com/watch?v=N0HrzTzyXIs
-4. **Visualized: Renewable Energy Capacity Through Time (2000–2023)** (visualcapitalist.com)
+5. **Renewable energy statistics 2025 - IRENA** (irena.org)
+   - https://www.irena.org/Publications/2025/Jul/Renewable-energy-statistics-2025
+
+---
+
+### STAT-1 (stat)
+**Description**: Percentage increase in renewable energy capacity from 2010 to 2023
+
+**CSV Data Files**:
+- renewable_energy_growth.csv
+- covid_vaccination_rates.csv
+- ai_adoption_by_industry.csv
+
+**Web Sources** (5):
+1. **Renewable Capacity Statistics 2025 - OurEnergyPolicy** (ourenergypolicy.org)
+   - https://www.ourenergypolicy.org/resources/renewable-capacity-statistics-2025/
+2. **Executive summary – Renewables 2023 – Analysis - IEA** (iea.org)
+   - https://www.iea.org/reports/renewables-2023/executive-summary
+3. **[PDF] Renewable Energy Capacity Statistics 2025 - Rinnovabili.it** (rinnovabili.it)
+   - https://www.rinnovabili.it/wp-content/uploads/2025/07/IRENA-RENEWABLE-CAPACITY-STATISTICS-2025.pdf
+4. **[PDF] Renewable Capacity Statistics 2025: Solar Power Leads Buildout of ...** (aenert.com)
+   - https://aenert.com/fileadmin/default/templates/images/Energy_Landscape/250329_Irena/250329_Renewable_Capacity_Statistics_2025.pdf
+5. **Five key facts behind a record breaking year for renewable energy** (altenerg.com)
+   - https://www.altenerg.com/back_issues/story.php?sid=3618
+
+---
+
+### CHART-2 (chart)
+**Description**: Bar chart comparing renewable energy capacity by region in 2023
+
+**CSV Data Files**:
+- renewable_energy_growth.csv
+- covid_vaccination_rates.csv
+- ai_adoption_by_industry.csv
+
+**Web Sources** (5):
+1. **Renewable Energy Capacity Statistics 2025** (rinnovabili.it)
+   - https://www.rinnovabili.it/wp-content/uploads/2025/07/IRENA-RENEWABLE-CAPACITY-STATISTICS-2025.pdf
+2. **Global Renewable Energy Capacity Growth: 2000-2023** (decarbonization.visualcapitalist.com)
+   - https://decarbonization.visualcapitalist.com/visualized-renewable-energy-capacity-through-time-2000-2023/
+3. **Renewable capacity statistics 2025** (irena.org)
+   - https://www.irena.org/Publications/2025/Mar/Renewable-capacity-statistics-2025
+4. **Renewables in Electricity Production | Statistics Map by Region** (yearbook.enerdata.net)
+   - https://yearbook.enerdata.net/renewables/renewable-in-electricity-production-share.html
+5. **Renewable Energy Capacity Through Time (2000–2023)** (visualcapitalist.com)
    - https://www.visualcapitalist.com/sp/visualized-renewable-energy-capacity-through-time-2000-2023/
-5. **Renewable Energy Progress Tracker – Data Tools - IEA** (iea.org)
-   - https://www.iea.org/data-and-statistics/data-tools/renewable-energy-progress-tracker
+
+---
+
+### TIMELINE-1 (timeline)
+**Description**: Timeline of major renewable energy policy changes from 2010 to 2023
+
+**CSV Data Files**:
+- renewable_energy_growth.csv
+- ai_adoption_by_industry.csv
+- global_temperature_anomaly.csv
+
+**Web Sources** (5):
+1. **A Decade of Growth in Solar and Wind Power: Trends Across the U.S.** (climatecentral.org)
+   - https://www.climatecentral.org/report/solar-and-wind-power-2024
+2. **[PDF] Renewable energy highlights, July 2025 - IRENA** (irena.org)
+   - https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Jul/IRENA_DAT_Renewable_energy_highlights_2025.pdf
+3. **Renewable electricity generation by technology, 2010-2025 - IEA** (iea.org)
+   - https://www.iea.org/data-and-statistics/charts/renewable-electricity-generation-by-technology-2010-2025
+4. **Renewable Energy Statistics 2025 - YouTube** (youtube.com)
+   - https://www.youtube.com/watch?v=N0HrzTzyXIs
+5. **Five key facts behind a record breaking year for renewable energy** (altenerg.com)
+   - https://www.altenerg.com/back_issues/story.php?sid=3618
+
+---
+
+### ICON-1 (icon)
+**Description**: Icon representing solar energy
+
+_No web sources used for this element._
+
+---
+
+### ICON-2 (icon)
+**Description**: Icon representing wind energy
+
+_No web sources used for this element._
 
 ---
 

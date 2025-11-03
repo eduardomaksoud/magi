@@ -10,28 +10,29 @@ Generate a detailed SVG template specification that includes:
 4. **Typography**: Font choices and hierarchy
 5. **Dimensions**: Recommended SVG dimensions (width x height)
 
-Return ONLY valid JSON (no markdown):
+Output ONLY the JSON object below with NO additional text, markdown, or explanation:
+
 {
   "visual_style": "description of overall aesthetic",
   "color_palette": ["#hex1", "#hex2", "#hex3", "#hex4", "#hex5"],
   "layout_structure": {
-    "type": "single_column" | "two_column" | "grid" | "timeline",
+    "type": "single_column",
     "sections": ["header", "main_content", "footer"],
-    "spacing": "tight" | "moderate" | "spacious"
+    "spacing": "moderate"
   },
   "typography": {
-    "title_font": "font name",
-    "body_font": "font name",
+    "title_font": "Arial",
+    "body_font": "Arial",
     "sizes": {
-      "title": number,
-      "subtitle": number,
-      "body": number,
-      "caption": number
+      "title": 32,
+      "subtitle": 24,
+      "body": 14,
+      "caption": 10
     }
   },
   "dimensions": {
-    "width": number,
-    "height": number
+    "width": 1024,
+    "height": 1536
   },
-  "design_notes": "any specific design considerations for this topic"
+  "design_notes": "specific design considerations"
 }

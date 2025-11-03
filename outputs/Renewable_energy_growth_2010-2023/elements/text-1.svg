@@ -1,0 +1,38 @@
+<svg width="900" height="100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="900" height="100" fill="#FFFFFF" />
+  
+  <!-- Title -->
+  <text x="450" y="30" font-family="Arial" font-size="24px" fill="#4CAF50" text-anchor="middle">Impact of Renewable Energy Growth</text>
+  
+  <!-- Subtitle -->
+  <text x="450" y="55" font-family="Arial" font-size="14px" fill="#2196F3" text-anchor="middle">on Global Carbon Emissions</text>
+  
+  <!-- Line Chart -->
+  <line x1="100" y1="80" x2="800" y2="20" stroke="#F44336" stroke-width="2" />
+  
+  <!-- Axis -->
+  <line x1="100" y1="80" x2="100" y2="20" stroke="#9E9E9E" stroke-width="1" />
+  <line x1="100" y1="80" x2="800" y2="80" stroke="#9E9E9E" stroke-width="1" />
+  
+  <!-- Data Points -->
+  <circle cx="100" cy="80" r="3" fill="#FFEB3B" />
+  <circle cx="200" cy="70" r="3" fill="#FFEB3B" />
+  <circle cx="300" cy="60" r="3" fill="#FFEB3B" />
+  <circle cx="400" cy="50" r="3" fill="#FFEB3B" />
+  <circle cx="500" cy="40" r="3" fill="#FFEB3B" />
+  <circle cx="600" cy="30" r="3" fill="#FFEB3B" />
+  <circle cx="700" cy="25" r="3" fill="#FFEB3B" />
+  <circle cx="800" cy="20" r="3" fill="#FFEB3B" />
+  
+  <!-- Labels -->
+  <text x="100" y="95" font-family="Arial" font-size="10px" fill="#9E9E9E" text-anchor="middle">2015</text>
+  <text x="800" y="95" font-family="Arial" font-size="10px" fill="#9E9E9E" text-anchor="middle">2023</text>
+  
+  <!-- Legend -->
+  <rect x="650" y="10" width="10" height="10" fill="#FFEB3B" />
+  <text x="665" y="20" font-family="Arial" font-size="10px" fill="#9E9E9E">Renewable Energy Growth</text>
+  
+  <!-- Data Source -->
+  <text x="450" y="95" font-family="Arial" font-size="10px" fill="#9E9E9E" text-anchor="middle">Source: Global Energy Data 2023</text>
+</svg>

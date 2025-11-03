@@ -1,59 +1,26 @@
-<svg width="800" height="1200" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background -->
-  <rect width="800" height="1200" fill="#FFFFFF" />
-
-  <!-- Header Area -->
+<svg width="1024" height="1536" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .title { font-family: Arial; font-size: 32px; fill: #2E8B57; }
+    .subtitle { font-family: Arial; font-size: 24px; fill: #1E90FF; }
+    .body { font-family: Arial; font-size: 14px; fill: #708090; }
+    .caption { font-family: Arial; font-size: 10px; fill: #FF6347; }
+    .background { fill: #F5F5F5; }
+    .header { fill: #FFD700; }
+    .footer { fill: #2E8B57; }
+  </style>
+  <rect class="background" width="1024" height="1536"/>
   <g id="header-area">
-    <rect x="0" y="0" width="800" height="150" fill="#4CAF50" />
-    <text x="400" y="85" font-family="Roboto" font-size="24" fill="#FFFFFF" text-anchor="middle">Renewable Energy Growth 2010-2023</text>
+    <rect class="header" width="1024" height="100"/>
+    <text x="512" y="60" text-anchor="middle" class="title">Renewable Energy Growth 2010-2023</text>
   </g>
-
-  <!-- Main Content Area -->
-  <g id="content-zone-1">
-    <rect x="40" y="170" width="720" height="860" fill="#F5F5F5" stroke="#9E9E9E" stroke-width="1" rx="10" ry="10"/>
-    
-    <!-- Solar Energy Icon -->
-    <g id="solar-icon">
-      <circle cx="150" cy="300" r="40" fill="#FFC107" />
-      <!-- Sun rays -->
-      <line x1="150" y1="200" x2="150" y2="240" stroke="#FFC107" stroke-width="3"/>
-      <line x1="150" y1="360" x2="150" y2="320" stroke="#FFC107" stroke-width="3"/>
-      <line x1="70" y1="300" x2="110" y2="300" stroke="#FFC107" stroke-width="3"/>
-      <line x1="190" y1="300" x2="230" y2="300" stroke="#FFC107" stroke-width="3"/>
-      <line x1="105" y1="245" x2="135" y2="275" stroke="#FFC107" stroke-width="3"/>
-      <line x1="165" y1="325" x2="195" y2="355" stroke="#FFC107" stroke-width="3"/>
-      <line x1="105" y1="355" x2="135" y2="325" stroke="#FFC107" stroke-width="3"/>
-      <line x1="165" y1="275" x2="195" y2="245" stroke="#FFC107" stroke-width="3"/>
-      <text x="150" y="370" font-family="Arial" font-size="14" fill="#000" text-anchor="middle">Solar</text>
-    </g>
-    
-    <!-- Wind Energy Icon -->
-    <g id="wind-icon">
-      <path d="M400,260 C370,240 370,280 340,260 S310,280 280,260" fill="none" stroke="#2196F3" stroke-width="6" stroke-linecap="round"/>
-      <path d="M400,320 C370,300 370,340 340,320 S310,340 280,320" fill="none" stroke="#2196F3" stroke-width="6" stroke-linecap="round"/>
-      <text x="340" y="360" font-family="Arial" font-size="14" fill="#000" text-anchor="middle">Wind</text>
-    </g>
-    
-    <!-- Hydro Energy Icon -->
-    <g id="hydro-icon">
-      <path d="M600,350 C580,320 560,320 540,350 C520,380 540,410 600,460 C660,410 680,380 660,350 C640,320 620,320 600,350 Z" fill="#FF5722" stroke="#FF5722" stroke-width="2" />
-      <text x="600" y="480" font-family="Arial" font-size="14" fill="#000" text-anchor="middle">Hydro</text>
-    </g>
-    
-    <!-- Placeholder for growth trend line -->
-    <g id="growth-trend">
-      <path d="M100,700 Q250,600 400,650 T700,550" fill="none" stroke="#2196F3" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="100" cy="700" r="5" fill="#FFC107" />
-      <circle cx="400" cy="650" r="5" fill="#FFC107" />
-      <circle cx="700" cy="550" r="5" fill="#FFC107" />
-      <text x="400" y="720" font-family="Arial" font-size="14" fill="#000" text-anchor="middle">Growth Trend</text>
-    </g>
+  <g id="content-zone-1" transform="translate(0, 120)">
+    <rect width="1024" height="1300" fill="none"/>
+    <text x="512" y="40" text-anchor="middle" class="subtitle">Main Content Area</text>
+    <!-- Placeholder for graphs and icons -->
   </g>
-
-  <!-- Footer Area -->
-  <g id="footer-area">
-    <rect x="0" y="1030" width="800" height="170" fill="#9E9E9E" />
-    <text x="400" y="1100" font-family="Arial" font-size="12" fill="#FFFFFF" text-anchor="middle">Data Source: Renewable Energy Reports (2010-2023)</text>
-    <text x="400" y="1130" font-family="Arial" font-size="12" fill="#FFFFFF" text-anchor="middle">© 2023 Green Future Analytics</text>
+  <g id="footer-area" transform="translate(0, 1420)">
+    <rect class="footer" width="1024" height="116"/>
+    <text x="512" y="30" text-anchor="middle" class="body">Data Source: International Renewable Energy Agency</text>
+    <text x="512" y="60" text-anchor="middle" class="caption">Infographic by [Your Name]</text>
   </g>
 </svg>

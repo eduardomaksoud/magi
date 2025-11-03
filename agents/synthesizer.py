@@ -31,7 +31,13 @@ class Synthesizer:
         ref_path = generate_references_file(state, output_dir=output_dir)
         print(f"✓ References saved to: {ref_path}")
         
-        final_image_path = generate_infographic_image(composition_prompt, query, output_dir)
+        final_image_path = generate_infographic_image(
+            composition_prompt, 
+            query, 
+            output_dir,
+            base_svg,
+            subagent_svgs
+        )
         
         state["final_image_path"] = final_image_path
         print(f"✓ Final infographic generated")

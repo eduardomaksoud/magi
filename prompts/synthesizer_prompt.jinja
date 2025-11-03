@@ -1,26 +1,25 @@
-Create a professional infographic about: {{ query }}
+You are seeing:
+- First image: Base SVG template (the foundation layout)
+- Following {{ subagent_metadata | length }} images: Individual data visualization elements
 
-The infographic should visualize the following data elements:
+Your task: Compose these into a cohesive final infographic about "{{ query }}"
 
+Element details:
 {% for task_id, metadata in subagent_metadata.items() %}
-{{ loop.index }}. **{{ task_id }}** ({{ metadata.type }}):
-   {{ metadata.description }}
-   {% if metadata.used_csv %}
-   Data from: {{ metadata.used_csv | join(', ') }}
-   {% endif %}
-
+{{ loop.index }}. **{{ task_id }}**: {{ metadata.description }}
+   {% if metadata.used_csv %}(Real data from: {{ metadata.used_csv | join(', ') }}){% endif %}
 {% endfor %}
 
-Style Guidelines:
+Style guidelines:
 {{ style_guidelines | tojson(indent=2) }}
 
-Requirements:
-- Create a polished, professional infographic image
-- Include ALL {{ subagent_metadata | length }} data elements listed above
-- Use the specified color palette and visual style
-- Ensure clear data visualization with proper labels
-- Make text readable and well-sized
-- Maintain proper spacing between elements
-- Include data source citations at the bottom
+CRITICAL INSTRUCTIONS:
+1. **Preserve ALL data** from the element images - these contain REAL statistics
+2. Intelligently layer and position each element on the base template
+3. Ensure proper spacing and no overlaps
+4. Make text clear and readable
+5. Maintain the color palette and visual style
+6. Add a small citations footer at the bottom
+7. Create a polished, professional final infographic
 
-Generate a complete, production-ready infographic image.
+Compose a complete infographic that uses ALL the visualization elements shown.

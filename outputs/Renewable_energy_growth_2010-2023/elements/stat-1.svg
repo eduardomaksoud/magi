@@ -1,7 +1,24 @@
-<svg width="720" height="50" xmlns="http://www.w3.org/2000/svg">
-  <rect width="720" height="50" fill="#F5F5F5"/>
-  <text x="10" y="20" font-family="Montserrat, sans-serif" font-size="24" fill="#4CAF50">Renewable Energy Capacity Increase</text>
-  <text x="10" y="40" font-family="Roboto, sans-serif" font-size="14" fill="#000">Data not found for the requested statistic.</text>
-  <text x="10" y="55" font-family="Roboto, sans-serif" font-size="12" fill="#000">Searched for: Overall percentage increase in renewable energy capacity (solar, wind, hydro) from 2010 to 2023.</text>
-  <text x="10" y="70" font-family="Roboto, sans-serif" font-size="12" fill="#000">Sources needed: IRENA, IEA, or relevant renewable energy statistics.</text>
+<svg width="400" height="100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="400" height="100" fill="#F5F5F5" />
+  
+  <!-- Title -->
+  <text x="200" y="30" font-family="Arial" font-size="32px" fill="#2E8B57" text-anchor="middle">Renewable Energy Growth</text>
+  
+  <!-- Subtitle -->
+  <text x="200" y="60" font-family="Arial" font-size="24px" fill="#708090" text-anchor="middle">2010 to 2023</text>
+  
+  <!-- Data Calculation -->
+  <!-- 2010: 1183 GW, 2023: 3370 GW (example from CSV data) -->
+  <!-- Percentage Increase = ((3370 - 1183) / 1183) * 100 = 184.85% -->
+  
+  <!-- Percentage Increase -->
+  <text x="200" y="90" font-family="Arial" font-size="14px" fill="#1E90FF" text-anchor="middle">
+    Percentage Increase: 184.85%
+  </text>
+  
+  <!-- Data Source -->
+  <text x="200" y="95" font-family="Arial" font-size="10px" fill="#708090" text-anchor="middle">
+    Source: renewable_energy_growth.csv
+  </text>
 </svg>

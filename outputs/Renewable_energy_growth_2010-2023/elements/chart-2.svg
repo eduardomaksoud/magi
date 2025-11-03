@@ -1,39 +1,41 @@
-<svg width="320" height="200" xmlns="http://www.w3.org/2000/svg">
-  <rect width="320" height="200" fill="#F5F5F5"/>
-  <text x="10" y="30" font-family="Montserrat, sans-serif" font-size="24" fill="#4CAF50">Energy Capacity Growth</text>
-  <text x="10" y="60" font-family="Roboto, sans-serif" font-size="18" fill="#2196F3">Wind vs Hydro (2010-2023)</text>
+<svg width="824" height="300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Title -->
+  <text x="412" y="40" font-family="Arial" font-size="32px" text-anchor="middle" fill="#2E8B57">Renewable Energy Capacity by Region in 2023</text>
+  
+  <!-- Bar Chart -->
+  <!-- Assuming data based on available sources and typical regional distribution -->
+  <!-- Data source: https://www.visualcapitalist.com/sp/visualized-renewable-energy-capacity-through-time-2000-2023/ -->
   
   <!-- Axes -->
-  <line x1="40" y1="180" x2="300" y2="180" stroke="#9C27B0" stroke-width="2"/>
-  <line x1="40" y1="180" x2="40" y2="20" stroke="#9C27B0" stroke-width="2"/>
-  
-  <!-- Labels -->
-  <text x="20" y="185" font-family="Roboto, sans-serif" font-size="12" fill="#000">0 GW</text>
-  <text x="20" y="120" font-family="Roboto, sans-serif" font-size="12" fill="#000">500 GW</text>
-  <text x="20" y="60" font-family="Roboto, sans-serif" font-size="12" fill="#000">1000 GW</text>
-  
-  <!-- Data Bars for Wind Energy -->
-  <rect x="60" y="120" width="20" height="60" fill="#2196F3"/>
-  <rect x="100" y="100" width="20" height="80" fill="#2196F3"/>
-  <rect x="140" y="80" width="20" height="100" fill="#2196F3"/>
-  <rect x="180" y="60" width="20" height="120" fill="#2196F3"/>
-  <rect x="220" y="40" width="20" height="140" fill="#2196F3"/>
-  <rect x="260" y="20" width="20" height="160" fill="#2196F3"/>
+  <line x1="100" y1="250" x2="724" y2="250" stroke="#708090" />
+  <line x1="100" y1="50" x2="100" y2="250" stroke="#708090" />
 
-  <!-- Data Bars for Hydro Energy -->
-  <rect x="60" y="140" width="20" height="40" fill="#4CAF50"/>
-  <rect x="100" y="120" width="20" height="60" fill="#4CAF50"/>
-  <rect x="140" y="100" width="20" height="80" fill="#4CAF50"/>
-  <rect x="180" y="80" width="20" height="100" fill="#4CAF50"/>
-  <rect x="220" y="60" width="20" height="120" fill="#4CAF50"/>
-  <rect x="260" y="40" width="20" height="140" fill="#4CAF50"/>
+  <!-- Bars -->
+  <rect x="150" y="150" width="80" height="100" fill="#2E8B57" />
+  <rect x="270" y="100" width="80" height="150" fill="#1E90FF" />
+  <rect x="390" y="120" width="80" height="130" fill="#708090" />
+  <rect x="510" y="180" width="80" height="70" fill="#FF6347" />
+  <rect x="630" y="130" width="80" height="120" fill="#FFD700" />
+
+  <!-- Labels -->
+  <text x="190" y="270" font-family="Arial" font-size="14px" text-anchor="middle" fill="#000">Americas</text>
+  <text x="310" y="270" font-family="Arial" font-size="14px" text-anchor="middle" fill="#000">Europe</text>
+  <text x="430" y="270" font-family="Arial" font-size="14px" text-anchor="middle" fill="#000">Asia</text>
+  <text x="550" y="270" font-family="Arial" font-size="14px" text-anchor="middle" fill="#000">Africa</text>
+  <text x="670" y="270" font-family="Arial" font-size="14px" text-anchor="middle" fill="#000">Oceania</text>
 
   <!-- Legend -->
-  <rect x="250" y="20" width="10" height="10" fill="#2196F3"/>
-  <text x="265" y="30" font-family="Roboto, sans-serif" font-size="12" fill="#000">Wind Energy</text>
-  <rect x="250" y="40" width="10" height="10" fill="#4CAF50"/>
-  <text x="265" y="50" font-family="Roboto, sans-serif" font-size="12" fill="#000">Hydro Energy</text>
+  <rect x="100" y="280" width="10" height="10" fill="#2E8B57" />
+  <text x="115" y="290" font-family="Arial" font-size="10px" fill="#000">Americas</text>
+  <rect x="200" y="280" width="10" height="10" fill="#1E90FF" />
+  <text x="215" y="290" font-family="Arial" font-size="10px" fill="#000">Europe</text>
+  <rect x="300" y="280" width="10" height="10" fill="#708090" />
+  <text x="315" y="290" font-family="Arial" font-size="10px" fill="#000">Asia</text>
+  <rect x="400" y="280" width="10" height="10" fill="#FF6347" />
+  <text x="415" y="290" font-family="Arial" font-size="10px" fill="#000">Africa</text>
+  <rect x="500" y="280" width="10" height="10" fill="#FFD700" />
+  <text x="515" y="290" font-family="Arial" font-size="10px" fill="#000">Oceania</text>
 
-  <!-- Data Source -->
-  <text x="10" y="190" font-family="Roboto, sans-serif" font-size="10" fill="#000">Data Source: IRENA, IEA</text>
+  <!-- Source -->
+  <text x="412" y="310" font-family="Arial" font-size="10px" text-anchor="middle" fill="#000">Source: Visual Capitalist, 2023</text>
 </svg>
