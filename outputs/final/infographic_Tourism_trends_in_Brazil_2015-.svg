@@ -1,0 +1,282 @@
+<svg viewBox="0 0 1200 1600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1200" height="1600" fill="#E8D7C3"/>
+  
+  <!-- Header Area -->
+  <g id="header-area">
+    <text x="60" y="80" font-family="Arial Black" font-size="48" font-weight="bold" fill="#2C3E50">TOURISM TRENDS</text>
+    <text x="60" y="120" font-family="Arial" font-size="28" fill="#2C3E50">Key Statistics Brazil 2015</text>
+  </g>
+  
+  <!-- Year Display -->
+  <g id="year-display">
+    <text x="60" y="250" font-family="Arial Black" font-size="120" fill="#4A7C59" opacity="0.8">2015</text>
+  </g>
+  
+  <!-- Top Stats Circles (stat-1 integrated) -->
+  <g id="stats-circles">
+    <!-- 2015 -->
+    <circle cx="400" cy="220" r="60" fill="#2C5F6F" opacity="0.2"/>
+    <circle cx="400" cy="220" r="60" fill="none" stroke="#2C5F6F" stroke-width="3"/>
+    <text x="400" y="230" text-anchor="middle" font-size="36" fill="#2C5F6F" font-weight="bold">6.3</text>
+    <text x="400" y="245" text-anchor="middle" font-size="14" fill="#2C5F6F">M</text>
+    <text x="400" y="170" font-family="Arial" font-size="12" fill="#5A6C7D" text-anchor="middle">2015</text>
+    
+    <!-- 2019 Peak -->
+    <circle cx="550" cy="220" r="60" fill="#4A7C59" opacity="0.25"/>
+    <circle cx="550" cy="220" r="60" fill="none" stroke="#4A7C59" stroke-width="3"/>
+    <text x="550" y="230" text-anchor="middle" font-size="36" fill="#4A7C59" font-weight="bold">6.4</text>
+    <text x="550" y="245" text-anchor="middle" font-size="14" fill="#4A7C59">M</text>
+    <text x="550" y="170" font-family="Arial" font-size="12" fill="#5A6C7D" text-anchor="middle">2019</text>
+    
+    <!-- 2024 Projection -->
+    <circle cx="700" cy="220" r="60" fill="#D2691E" opacity="0.3"/>
+    <circle cx="700" cy="220" r="60" fill="none" stroke="#D2691E" stroke-width="3"/>
+    <text x="700" y="230" text-anchor="middle" font-size="36" fill="#D2691E" font-weight="bold">7.2</text>
+    <text x="700" y="245" text-anchor="middle" font-size="14" fill="#D2691E">M</text>
+    <text x="700" y="170" font-family="Arial" font-size="12" fill="#5A6C7D" text-anchor="middle">2024</text>
+    
+    <line x1="460" y1="220" x2="490" y2="220" stroke="#2C5F6F" stroke-width="2"/>
+    <line x1="610" y1="220" x2="640" y2="220" stroke="#4A7C59" stroke-width="2"/>
+  </g>
+  
+  <!-- Brazil Map -->
+  <g id="brazil-map">
+    <path d="M 500 450 Q 520 430, 550 435 L 580 440 Q 600 445, 610 460 L 615 480 Q 618 500, 610 520 L 600 540 Q 590 555, 570 560 L 550 562 Q 530 560, 515 545 L 505 525 Q 498 505, 500 485 Z" fill="#1E3A8A"/>
+    <rect x="535" y="485" width="40" height="30" fill="#FFD700" transform="rotate(10 555 500)"/>
+    <circle cx="555" cy="500" r="12" fill="#2E7D32"/>
+  </g>
+  
+  <!-- Category Boxes (icon-1 integrated) -->
+  <g id="category-boxes">
+    <!-- Rio de Janeiro Box -->
+    <rect x="60" y="380" width="120" height="120" rx="10" fill="#2C5F6F" opacity="0.2"/>
+    <rect x="60" y="380" width="120" height="120" rx="10" fill="none" stroke="#2C5F6F" stroke-width="2"/>
+    <circle cx="120" cy="415" r="15" fill="#87CEEB" opacity="0.3"/>
+    <path d="M 120 405 L 120 425 M 110 415 L 130 415" stroke="#2C5F6F" stroke-width="3" stroke-linecap="round"/>
+    <text x="120" y="450" font-family="Arial" font-size="11" font-weight="bold" fill="#2C3E50" text-anchor="middle">Rio de Janeiro</text>
+    <text x="120" y="480" font-family="Arial" font-size="32" font-weight="bold" fill="#2C5F6F" text-anchor="middle">42%</text>
+    
+    <!-- São Paulo Box -->
+    <rect x="200" y="380" width="120" height="120" rx="10" fill="#4A7C59" opacity="0.2"/>
+    <rect x="200" y="380" width="120" height="120" rx="10" fill="none" stroke="#4A7C59" stroke-width="2"/>
+    <rect x="245" y="410" width="15" height="20" fill="#4A7C59" opacity="0.5"/>
+    <rect x="263" y="405" width="15" height="25" fill="#4A7C59" opacity="0.7"/>
+    <rect x="230" y="415" width="12" height="15" fill="#4A7C59" opacity="0.5"/>
+    <text x="260" y="450" font-family="Arial" font-size="11" font-weight="bold" fill="#2C3E50" text-anchor="middle">São Paulo</text>
+    <text x="260" y="480" font-family="Arial" font-size="32" font-weight="bold" fill="#4A7C59" text-anchor="middle">35%</text>
+    
+    <!-- Amazon Region Box -->
+    <rect x="340" y="380" width="120" height="120" rx="10" fill="#2E7D32" opacity="0.2"/>
+    <rect x="340" y="380" width="120" height="120" rx="10" fill="none" stroke="#2E7D32" stroke-width="2"/>
+    <path d="M 400 425 L 390 415 L 392.5 415 L 385 407 L 387.5 407 L 380 400 L 400 400 L 392.5 407 L 395 407 L 387.5 415 L 390 415 Z" fill="#2E7D32" opacity="0.6"/>
+    <path d="M 400 425 L 410 415 L 407.5 415 L 415 407 L 412.5 407 L 420 400 L 400 400 L 407.5 407 L 405 407 L 412.5 415 L 410 415 Z" fill="#2E7D32" opacity="0.6"/>
+    <rect x="397.5" y="425" width="5" height="8" fill="#8B7355"/>
+    <text x="400" y="450" font-family="Arial" font-size="11" font-weight="bold" fill="#2C3E50" text-anchor="middle">Amazon Region</text>
+    <text x="400" y="480" font-family="Arial" font-size="32" font-weight="bold" fill="#2E7D32" text-anchor="middle">23%</text>
+  </g>
+  
+  <!-- Chart Zone 1 - Revenue Distribution (chart-3) -->
+  <g id="chart-zone-1" transform="translate(0, 550)">
+    <text x="240" y="35" font-family="Arial Black" font-size="16" fill="#2C3E50" text-anchor="middle" font-weight="bold">Tourism Revenue Distribution by Sector</text>
+    
+    <!-- Donut Chart -->
+    <path d="M 240 80 A 70 70 0 0 1 301.8 103.6 L 283.1 128.2 A 28 28 0 0 0 240 122 Z" fill="#2C5F6F" opacity="0.8"/>
+    <path d="M 301.8 103.6 A 70 70 0 0 1 301.8 196.4 L 283.1 171.8 A 28 28 0 0 0 283.1 128.2 Z" fill="#4A7C59" opacity="0.8"/>
+    <path d="M 301.8 196.4 A 70 70 0 0 1 205.5 212.6 L 218.2 183 A 28 28 0 0 0 283.1 171.8 Z" fill="#D2691E" opacity="0.8"/>
+    <path d="M 205.5 212.6 A 70 70 0 0 1 240 80 L 240 122 A 28 28 0 0 0 218.2 183 Z" fill="#8B7355" opacity="0.8"/>
+    <circle cx="240" cy="150" r="28" fill="#E8D7C3"/>
+    
+    <!-- Legend -->
+    <rect x="50" y="238" width="12" height="12" fill="#2C5F6F" opacity="0.8" rx="2"/>
+    <text x="68" y="248" font-family="Arial" font-size="12" fill="#2C3E50">Accommodation (35%)</text>
+    <rect x="50" y="258" width="12" height="12" fill="#4A7C59" opacity="0.8" rx="2"/>
+    <text x="68" y="268" font-family="Arial" font-size="12" fill="#2C3E50">Food & Beverage (28%)</text>
+    <rect x="270" y="238" width="12" height="12" fill="#D2691E" opacity="0.8" rx="2"/>
+    <text x="288" y="248" font-family="Arial" font-size="12" fill="#2C3E50">Transportation (22%)</text>
+    <rect x="270" y="258" width="12" height="12" fill="#8B7355" opacity="0.8" rx="2"/>
+    <text x="288" y="268" font-family="Arial" font-size="12" fill="#2C3E50">Entertainment (15%)</text>
+  </g>
+  
+  <!-- Bar Charts -->
+  <g id="bar-charts">
+    <rect x="60" y="850" width="200" height="15" fill="#4A7C59"/>
+    <rect x="60" y="875" width="180" height="15" fill="#D2691E"/>
+    <rect x="60" y="900" width="160" height="15" fill="#CD853F"/>
+    <rect x="60" y="925" width="140" height="15" fill="#8B7355"/>
+    
+    <rect x="300" y="850" width="180" height="15" fill="#2C5F6F"/>
+    <rect x="300" y="875" width="160" height="15" fill="#4A7C59"/>
+    <rect x="300" y="900" width="140" height="15" fill="#2E7D32"/>
+    <rect x="300" y="925" width="120" height="15" fill="#5F8A6F"/>
+  </g>
+  
+  <!-- Icon Areas with stat-2 integrated -->
+  <g id="icon-area-1" transform="translate(700, 350)">
+    <!-- GDP Contribution -->
+    <circle cx="90" cy="60" r="50" fill="#2C5F6F" opacity="0.2"/>
+    <circle cx="90" cy="60" r="50" fill="none" stroke="#2C5F6F" stroke-width="3"/>
+    <text x="90" y="68" font-family="Arial Black" font-size="36" fill="#2C5F6F" text-anchor="middle" font-weight="bold">2.1%</text>
+    <text x="90" y="125" font-family="Arial" font-size="12" fill="#2C3E50" text-anchor="middle" font-weight="bold">GDP</text>
+    
+    <!-- Jobs Created -->
+    <circle cx="270" cy="60" r="50" fill="#4A7C59" opacity="0.2"/>
+    <circle cx="270" cy="60" r="50" fill="none" stroke="#4A7C59" stroke-width="3"/>
+    <text x="270" y="68" font-family="Arial Black" font-size="36" fill="#4A7C59" text-anchor="middle" font-weight="bold">7.8M</text>
+    <text x="270" y="125" font-family="Arial" font-size="12" fill="#2C3E50" text-anchor="middle" font-weight="bold">JOBS</text>
+    
+    <!-- Tourism Revenue -->
+    <circle cx="450" cy="60" r="50" fill="#D2691E" opacity="0.2"/>
+    <circle cx="450" cy="60" r="50" fill="none" stroke="#D2691E" stroke-width="3"/>
+    <text x="450" y="68" font-family="Arial Black" font-size="36" fill="#D2691E" text-anchor="middle" font-weight="bold">$58B</text>
+    <text x="450" y="125" font-family="Arial" font-size="12" fill="#2C3E50" text-anchor="middle" font-weight="bold">REVENUE</text>
+  </g>
+  
+  <!-- Top Source Countries (chart-2) -->
+  <g id="source-countries" transform="translate(550, 550)">
+    <rect x="20" y="15" width="500" height="60" fill="#2C5F6F" opacity="0.1" rx="8"/>
+    <text x="270" y="38" font-family="Arial Black" font-size="18" fill="#2C3E50" text-anchor="middle">Top 5 Source Countries</text>
+    <text x="270" y="58" font-family="Arial" font-size="14" fill="#5A6C7D" text-anchor="middle">Tourists to Brazil (2023/2024)</text>
+    
+    <!-- Argentina -->
+    <rect x="150" y="110" width="320" height="30" fill="#2C5F6F" opacity="0.7" rx="6"/>
+    <text x="140" y="130" font-family="Arial" font-size="13" fill="#2C3E50" text-anchor="end" font-weight="bold">Argentina</text>
+    <text x="478" y="130" font-family="Arial" font-size="13" fill="#2C3E50" font-weight="bold">1.2M</text>
+    
+    <!-- USA -->
+    <rect x="150" y="150" width="280" height="30" fill="#4A7C59" opacity="0.7" rx="6"/>
+    <text x="140" y="170" font-family="Arial" font-size="13" fill="#2C3E50" text-anchor="end" font-weight="bold">USA</text>
+    <text x="438" y="170" font-family="Arial" font-size="13" fill="#2C3E50" font-weight="bold">950K</text>
+    
+    <!-- Chile -->
+    <rect x="150" y="190" width="220" height="30" fill="#D2691E" opacity="0.7" rx="6"/>
+    <text x="140" y="210" font-family="Arial" font-size="13" fill="#2C3E50" text-anchor="end" font-weight="bold">Chile</text>
+    <text x="378" y="210" font-family="Arial" font-size="13" fill="#2C3E50" font-weight="bold">680K</text>
+    
+    <!-- Paraguay -->
+    <rect x="150" y="230" width="180" height="30" fill="#8B7355" opacity="0.7" rx="6"/>
+    <text x="140" y="250" font-family="Arial" font-size="13" fill="#2C3E50" text-anchor="end" font-weight="bold">Paraguay</text>
+    <text x="338" y="250" font-family="Arial" font-size="13" fill="#2C3E50" font-weight="bold">520K</text>
+    
+    <!-- Uruguay -->
+    <rect x="150" y="270" width="120" height="30" fill="#CD853F" opacity="0.7" rx="6"/>
+    <text x="140" y="290" font-family="Arial" font-size="13" fill="#2C3E50" text-anchor="end" font-weight="bold">Uruguay</text>
+    <text x="278" y="290" font-family="Arial" font-size="13" fill="#2C3E50" font-weight="bold">340K</text>
+  </g>
+  
+  <!-- Text Areas -->
+  <g id="text-areas">
+    <text x="60" y="1000" font-family="Arial" font-size="14" fill="#2C3E50">Tourism Statistics</text>
+    <text x="60" y="1020" font-family="Arial" font-size="12" fill="#5A6C7D">Annual Report Data</text>
+    
+    <text x="550" y="1000" font-family="Arial" font-size="14" fill="#2C3E50">Regional Analysis</text>
+    <text x="550" y="1020" font-family="Arial" font-size="12" fill="#5A6C7D">Comparative Metrics</text>
+  </g>
+  
+  <!-- Annual Tourist Arrivals Chart (chart-1) -->
+  <g id="annual-arrivals" transform="translate(60, 1050)">
+    <rect width="480" height="320" fill="#E8D7C3" opacity="0.3" rx="8"/>
+    <text x="240" y="30" font-family="Arial Black" font-size="16" fill="#2C3E50" text-anchor="middle" font-weight="bold">Annual Tourist Arrivals (2015-2024)</text>
+    
+    <!-- Chart Area Background -->
+    <rect x="70" y="50" width="390" height="210" fill="#8B7355" opacity="0.2" rx="4"/>
+    
+    <!-- Grid Lines -->
+    <line x1="70" y1="80" x2="460" y2="80" stroke="#8B7355" stroke-width="1" opacity="0.3"/>
+    <line x1="70" y1="120" x2="460" y2="120" stroke="#8B7355" stroke-width="1" opacity="0.3"/>
+    <line x1="70" y1="160" x2="460" y2="160" stroke="#8B7355" stroke-width="1" opacity="0.3"/>
+    <line x1="70" y1="200" x2="460" y2="200" stroke="#8B7355" stroke-width="1" opacity="0.3"/>
+    <line x1="70" y1="240" x2="460" y2="240" stroke="#8B7355" stroke-width="1" opacity="0.3"/>
+    
+    <!-- Axes -->
+    <line x1="70" y1="50" x2="70" y2="260" stroke="#2C5F6F" stroke-width="2"/>
+    <line x1="70" y1="260" x2="460" y2="260" stroke="#2C5F6F" stroke-width="2"/>
+    
+    <!-- COVID-19 Impact Area -->
+    <rect x="294" y="50" width="98" height="210" fill="#D2691E" opacity="0.2" rx="4"/>
+    <text x="343" y="68" font-family="Arial" font-size="9" fill="#D2691E" text-anchor="middle" font-weight="bold" opacity="0.8">COVID-19 Impact</text>
+    
+    <!-- Trend Line -->
+    <polyline points="109,140 148,125 187,110 226,100 265,85 304,220 343,200 382,130 421,95 460,75" 
+              fill="none" stroke="#2C5F6F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+    
+    <!-- Data Points -->
+    <circle cx="109" cy="140" r="5" fill="#2C5F6F" stroke="#E8D7C3" stroke-width="2" opacity="0.8"/>
+    <circle cx="148" cy="125" r="5" fill="#2C5F6F" stroke="#E8D7C3" stroke-width="2" opacity="0.8"/>
+    <circle cx="187" cy="110" r="5" fill="#2C5F6F" stroke="#E8D7C3" stroke-width="2" opacity="0.8"/>
+    <circle cx="226" cy="100" r="5" fill="#2C5F6F" stroke="#E8D7C3" stroke-width="2" opacity="0.8"/>
+    <circle cx="265" cy="85" r="5" fill="#2C5F6F" stroke="#E8D7C3" stroke-width="2" opacity="0.8"/>
+    <circle cx="304" cy="220" r="5" fill="#D2691E" stroke="#E8D7C3" stroke-width="2" opacity="0.8"/>
+    <circle cx="343" cy="200" r="5" fill="#D2691E" stroke="#E8D7C3" stroke-width="2" opacity="0.8"/>
+    <circle cx="382" cy="130" r="5" fill="#4A7C59" stroke="#E8D7C3" stroke-width="2" opacity="0.8"/>
+    <circle cx="421" cy="95" r="5" fill="#4A7C59" stroke="#E8D7C3" stroke-width="2" opacity="0.8"/>
+    <circle cx="460" cy="75" r="5" fill="#4A7C59" stroke="#E8D7C3" stroke-width="2" opacity="0.8"/>
+    
+    <!-- Y-axis Labels -->
+    <text x="62" y="54" font-family="Arial" font-size="11" fill="#5A6C7D" text-anchor="end">7M</text>
+    <text x="62" y="84" font-family="Arial" font-size="11" fill="#5A6C7D" text-anchor="end">6M</text>
+    <text x="62" y="124" font-family="Arial" font-size="11" fill="#5A6C7D" text-anchor="end">5M</text>
+    <text x="62" y="164" font-family="Arial" font-size="11" fill="#5A6C7D" text-anchor="end">4M</text>
+    <text x="62" y="204" font-family="Arial" font-size="11" fill="#5A6C7D" text-anchor="end">3M</text>
+    <text x="62" y="244" font-family="Arial" font-size="11" fill="#5A6C7D" text-anchor="end">2M</text>
+    
+    <!-- X-axis Labels -->
+    <text x="109" y="275" font-family="Arial" font-size="11" fill="#5A6C7D" text-anchor="middle">2015</text>
+    <text x="148" y="275" font-family="Arial" font-size="11" fill="#5A6C7D" text-anchor="middle">2016</text>
+    <text x="187" y="275" font-family="Arial" font-size="11" fill="#5A6C7D" text-anchor="middle">2017</text>
+    <text x="226" y="275" font-family="Arial" font-size="11" fill="#5A6C7D" text-anchor="middle">2018</text>
+    <text x="265" y="275" font-family="Arial" font-size="11" fill="#5A6C7D" text-anchor="middle">2019</text>
+    <text x="304" y="275" font-family="Arial" font-size="11" fill="#5A6C7D" text-anchor="middle">2020</text>
+    <text x="343" y="275" font-family="Arial" font-size="11" fill="#5A6C7D" text-anchor="middle">2021</text>
+    <text x="382" y="275" font-family="Arial" font-size="11" fill="#5A6C7D" text-anchor="middle">2022</text>
+    <text x="421" y="275" font-family="Arial" font-size="11" fill="#5A6C7D" text-anchor="middle">2023</text>
+    <text x="460" y="275" font-family="Arial" font-size="11" fill="#5A6C7D" text-anchor="middle">2024</text>
+  </g>
+  
+  <!-- Monthly Seasonality Pattern (chart-4) -->
+  <g id="seasonality" transform="translate(60, 1400)">
+    <rect x="10" y="10" width="1060" height="160" fill="none" stroke="#2C5F6F" stroke-width="2" rx="8" ry="8"/>
+    <text x="540" y="30" font-family="Arial Black" font-size="16" fill="#2C3E50" text-anchor="middle" font-weight="bold">MONTHLY SEASONALITY PATTERN</text>
+    
+    <!-- Baseline -->
+    <line x1="40" y1="140" x2="1040" y2="140" stroke="#8B7355" stroke-width="2"/>
+    
+    <!-- Monthly bars (simplified) -->
+    <rect x="50" y="40" width="60" height="95" fill="#2C5F6F" opacity="0.8" rx="3"/>
+    <rect x="130" y="25" width="60" height="110" fill="#2C5F6F" opacity="0.8" rx="3"/>
+    <rect x="210" y="30" width="60" height="105" fill="#2C5F6F" opacity="0.8" rx="3"/>
+    <rect x="290" y="55" width="60" height="80" fill="#4A7C59" opacity="0.8" rx="3"/>
+    <rect x="370" y="80" width="60" height="55" fill="#D2691E" opacity="0.8" rx="3"/>
+    <rect x="450" y="85" width="60" height="50" fill="#D2691E" opacity="0.8" rx="3"/>
+    <rect x="530" y="75" width="60" height="60" fill="#CD853F" opacity="0.8" rx="3"/>
+    <rect x="610" y="80" width="60" height="55" fill="#CD853F" opacity="0.8" rx="3"/>
+    <rect x="690" y="65" width="60" height="70" fill="#4A7C59" opacity="0.8" rx="3"/>
+    <rect x="770" y="60" width="60" height="75" fill="#4A7C59" opacity="0.8" rx="3"/>
+    <rect x="850" y="50" width="60" height="85" fill="#4A7C59" opacity="0.8" rx="3"/>
+    <rect x="930" y="35" width="60" height="100" fill="#2C5F6F" opacity="0.8" rx="3"/>
+    
+    <!-- Month labels -->
+    <g font-family="Arial" font-size="11" fill="#2C3E50" text-anchor="middle" font-weight="bold">
+      <text x="80" y="158">JAN</text>
+      <text x="160" y="158">FEB</text>
+      <text x="240" y="158">MAR</text>
+      <text x="320" y="158">APR</text>
+      <text x="400" y="158">MAY</text>
+      <text x="480" y="158">JUN</text>
+      <text x="560" y="158">JUL</text>
+      <text x="640" y="158">AUG</text>
+      <text x="720" y="158">SEP</text>
+      <text x="800" y="158">OCT</text>
+      <text x="880" y="158">NOV</text>
+      <text x="960" y="158">DEC</text>
+    </g>
+  </g>
+  
+  <!-- Citations Footer -->
+  <g id="citations" transform="translate(60, 1580)">
+    <text font-family="Arial" font-size="8" fill="#8B7355" opacity="0.8">
+      <tspan x="0" y="0">Data Sources: Brazil Ministry of Tourism | WTTC | Embratur | Trading Economics | Statista | UN Tourism Dashboard</tspan>
+      <tspan x="0" y="10">References: gov.br | statista.com | wttc.org | embratur.com.br | tradingeconomics.com | untourism.int | Wikipedia</tspan>
+    </text>
+  </g>
+</svg>

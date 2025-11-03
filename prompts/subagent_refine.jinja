@@ -1,0 +1,37 @@
+Task: {{ task | tojson(indent=2) }}
+
+{% if task.type in ['chart', 'stat', 'timeline'] %}
+⚠️ DATA ACCURACY REQUIREMENTS
+=============================
+This is a data visualization. You MUST:
+1. **PRESERVE** all real data values - do NOT change numbers
+2. **MAINTAIN** all data sources and citations
+3. **IMPROVE** only visual presentation, not data content
+4. If feedback requests data changes, explain in comments why real data cannot be altered
+{% endif %}
+
+Style guidelines to follow:
+{% if task.style_guidelines %}
+- Colors: {{ task.style_guidelines.colors | join(', ') }}
+- Fonts: {{ task.style_guidelines.fonts | join(', ') }}
+- Visual style: {{ task.style_guidelines.visual_style }}
+{% endif %}
+
+Previous SVG:
+{{ previous_svg }}
+
+Feedback from orchestrator (focus on visual consistency):
+{{ feedback }}
+
+Improve the SVG based on the feedback provided.
+Requirements:
+1. Address the specific feedback
+2. Use ONLY colors from the style guidelines palette
+3. Maintain consistent stroke widths and styles
+4. Keep the same dimensions and general structure
+5. Ensure it harmonizes with the overall infographic style
+{% if task.type in ['chart', 'stat', 'timeline'] %}
+6. PRESERVE all data accuracy - do not alter any data values
+{% endif %}
+
+Output only the refined SVG code.

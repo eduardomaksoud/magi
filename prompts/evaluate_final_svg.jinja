@@ -1,0 +1,75 @@
+Evaluate the final infographic SVG with STRICT criteria for overlaps and spacing:
+
+SVG Content:
+{{ svg_content }}
+
+Planned Visualization Tasks:
+{{ visualization_tasks | tojson(indent=2) }}
+
+Use these STRICT categorical evaluations:
+
+1. **Visual Hierarchy**: Is there clear visual flow and message prioritization?
+   - Options: "CLEAR", "UNCLEAR", "ABSENT"
+
+2. **Readability**: Can text and data be easily read at normal size?
+   - Check for font sizes < 10px (mark as ILLEGIBLE)
+   - Check for text extending outside containers
+   - Options: "READABLE", "DIFFICULT", "ILLEGIBLE"
+
+3. **Element Spacing**: STRICT spacing check (minimum 10px between elements)
+   - Measure actual distances between adjacent elements
+   - Check for ANY overlapping elements (automatic OVERLAPPING)
+   - Options: "PROPER", "TIGHT", "OVERLAPPING"
+
+4. **Data Accuracy**: For charts/stats, is real data properly represented?
+   - Verify data points match sources (if provided)
+   - Check for placeholder or fictional data
+   - Options: "ACCURATE", "QUESTIONABLE", "FICTIONAL"
+
+5. **Visual Cohesion**: Do all elements feel part of the same design?
+   - Options: "COHESIVE", "MOSTLY_COHESIVE", "INCONSISTENT"
+
+6. **Color Harmony**: Is the color palette consistent and harmonized?
+   - Options: "HARMONIOUS", "ACCEPTABLE", "CLASHING"
+
+7. **Layout Balance**: Is the layout well-balanced with proper whitespace?
+   - Check for cramped areas
+   - Verify adequate margins (minimum 20px from edges)
+   - Options: "BALANCED", "ACCEPTABLE", "UNBALANCED"
+
+8. **Technical Validity**: Is the SVG technically sound without rendering issues?
+   - Check for unclosed tags, invalid attributes
+   - Verify viewBox and dimensions
+   - Options: "VALID", "MINOR_ISSUES", "INVALID"
+
+9. **Message Effectiveness**: Does it effectively communicate the topic?
+   - Options: "EFFECTIVE", "ADEQUATE", "INEFFECTIVE"
+
+10. **Professional Quality**: Is it polished and production-ready?
+    - Options: "PROFESSIONAL", "ACCEPTABLE", "NEEDS_WORK"
+
+CRITICAL CHECKS:
+- List ALL overlapping elements with their IDs/positions
+- List ALL spacing violations (< 10px) with specific elements
+- List ALL text overflow issues
+- List ALL data accuracy problems
+
+Return ONLY valid JSON (no markdown, no explanations):
+{
+  "visual_hierarchy": "CLEAR|UNCLEAR|ABSENT",
+  "readability": "READABLE|DIFFICULT|ILLEGIBLE",
+  "element_spacing": "PROPER|TIGHT|OVERLAPPING",
+  "data_accuracy": "ACCURATE|QUESTIONABLE|FICTIONAL",
+  "visual_cohesion": "COHESIVE|MOSTLY_COHESIVE|INCONSISTENT",
+  "color_harmony": "HARMONIOUS|ACCEPTABLE|CLASHING",
+  "layout_balance": "BALANCED|ACCEPTABLE|UNBALANCED",
+  "technical_validity": "VALID|MINOR_ISSUES|INVALID",
+  "message_effectiveness": "EFFECTIVE|ADEQUATE|INEFFECTIVE",
+  "professional_quality": "PROFESSIONAL|ACCEPTABLE|NEEDS_WORK",
+  "overlapping_elements": ["element1 overlaps element2 at position X,Y"],
+  "spacing_issues": ["element1 and element2 only 5px apart"],
+  "text_overflow": ["text in element X extends beyond boundaries"],
+  "data_issues": ["chart Y shows fictional data instead of real statistics"],
+  "critical_issues": ["ONLY list issues that MUST be fixed"],
+  "overall_verdict": "PRODUCTION_READY|ACCEPTABLE|NEEDS_REVISION"
+}

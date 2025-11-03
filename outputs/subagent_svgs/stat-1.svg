@@ -1,0 +1,22 @@
+<svg width="360" height="80" xmlns="http://www.w3.org/2000/svg">
+  <!-- Error: Missing Required Data -->
+  <rect width="360" height="80" fill="#E8D7C3"/>
+  
+  <!-- Error border -->
+  <rect x="2" y="2" width="356" height="76" fill="none" stroke="#D2691E" stroke-width="2" stroke-dasharray="5,3"/>
+  
+  <!-- Error icon -->
+  <circle cx="30" cy="40" r="12" fill="none" stroke="#D2691E" stroke-width="2"/>
+  <text x="30" y="46" font-family="Arial Black" font-size="16" fill="#D2691E" text-anchor="middle">!</text>
+  
+  <!-- Error message -->
+  <text x="50" y="28" font-family="Arial" font-size="11" fill="#2C3E50" font-weight="bold">
+    DATA NOT AVAILABLE
+  </text>
+  <text x="50" y="44" font-family="Arial" font-size="9" fill="#5A6C7D">
+    Tourist arrival data for 2015, 2019, and 2024 not found
+  </text>
+  <text x="50" y="58" font-family="Arial" font-size="8" fill="#5A6C7D">
+    Sources needed: UNWTO, national tourism statistics
+  </text>
+</svg>

@@ -1,0 +1,130 @@
+<svg viewBox="0 0 1200 1600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1200" height="1600" fill="#E8D7C3"/>
+  
+  <!-- Header Area -->
+  <g id="header-area">
+    <text x="60" y="80" font-family="Arial Black" font-size="48" font-weight="bold" fill="#2C3E50">TOURISM TRENDS</text>
+    <text x="60" y="120" font-family="Arial" font-size="28" fill="#2C3E50">Key Statistics Brazil 2015</text>
+  </g>
+  
+  <!-- Year Display -->
+  <g id="year-display">
+    <text x="60" y="250" font-family="Arial Black" font-size="120" fill="#4A7C59" opacity="0.8">2015</text>
+  </g>
+  
+  <!-- Top Stats Circles -->
+  <g id="stats-circles">
+    <circle cx="400" cy="220" r="60" fill="#2C5F6F"/>
+    <text x="400" y="230" text-anchor="middle" font-size="36" fill="white" font-weight="bold">50</text>
+    
+    <circle cx="550" cy="220" r="60" fill="#2C5F6F"/>
+    <text x="550" y="230" text-anchor="middle" font-size="36" fill="white" font-weight="bold">60</text>
+    
+    <circle cx="700" cy="220" r="60" fill="#2C5F6F"/>
+    <text x="700" y="230" text-anchor="middle" font-size="36" fill="white" font-weight="bold">34</text>
+    
+    <line x1="460" y1="220" x2="490" y2="220" stroke="#2C5F6F" stroke-width="2"/>
+    <line x1="610" y1="220" x2="640" y2="220" stroke="#2C5F6F" stroke-width="2"/>
+  </g>
+  
+  <!-- Brazil Map -->
+  <g id="brazil-map">
+    <path d="M 500 450 Q 520 430, 550 435 L 580 440 Q 600 445, 610 460 L 615 480 Q 618 500, 610 520 L 600 540 Q 590 555, 570 560 L 550 562 Q 530 560, 515 545 L 505 525 Q 498 505, 500 485 Z" fill="#1E3A8A"/>
+    <rect x="535" y="485" width="40" height="30" fill="#FFD700" transform="rotate(10 555 500)"/>
+    <circle cx="555" cy="500" r="12" fill="#2E7D32"/>
+  </g>
+  
+  <!-- Category Boxes -->
+  <g id="category-boxes">
+    <rect x="60" y="380" width="120" height="120" rx="10" fill="#D2691E"/>
+    <text x="120" y="490" text-anchor="middle" font-size="48" fill="white" font-weight="bold">01</text>
+    
+    <rect x="200" y="380" width="120" height="120" rx="10" fill="#CD853F"/>
+    <text x="260" y="490" text-anchor="middle" font-size="48" fill="white" font-weight="bold">09</text>
+    
+    <rect x="340" y="380" width="120" height="120" rx="10" fill="#8FBC8F"/>
+    <text x="400" y="490" text-anchor="middle" font-size="48" fill="white" font-weight="bold">16</text>
+  </g>
+  
+  <!-- Pie Chart Zone -->
+  <g id="chart-zone-1">
+    <circle cx="200" cy="700" r="100" fill="#FFD700"/>
+    <path d="M 200 600 A 100 100 0 0 1 300 700 L 200 700 Z" fill="#2E7D32"/>
+    <circle cx="200" cy="700" r="50" fill="#1E3A8A"/>
+  </g>
+  
+  <!-- Bar Charts -->
+  <g id="bar-charts">
+    <rect x="60" y="850" width="200" height="15" fill="#4A7C59"/>
+    <rect x="60" y="875" width="180" height="15" fill="#D2691E"/>
+    <rect x="60" y="900" width="160" height="15" fill="#CD853F"/>
+    <rect x="60" y="925" width="140" height="15" fill="#8B7355"/>
+    
+    <rect x="300" y="850" width="180" height="15" fill="#2C5F6F"/>
+    <rect x="300" y="875" width="160" height="15" fill="#4A7C59"/>
+    <rect x="300" y="900" width="140" height="15" fill="#2E7D32"/>
+    <rect x="300" y="925" width="120" height="15" fill="#5F8A6F"/>
+  </g>
+  
+  <!-- Icon Areas -->
+  <g id="icon-area-1">
+    <circle cx="900" cy="400" r="60" fill="#8FBC8F" opacity="0.3"/>
+    <rect x="1050" y="370" width="80" height="60" fill="#CD853F" opacity="0.3"/>
+  </g>
+  
+  <!-- Bottom Icons Row -->
+  <g id="bottom-icons">
+    <circle cx="600" cy="650" r="50" fill="#2C5F6F" opacity="0.2"/>
+    <circle cx="720" cy="650" r="50" fill="#4A7C59" opacity="0.2"/>
+    <circle cx="840" cy="650" r="50" fill="#2E7D32" opacity="0.2"/>
+    <circle cx="960" cy="650" r="50" fill="#5F8A6F" opacity="0.2"/>
+    <circle cx="1080" cy="650" r="50" fill="#8FBC8F" opacity="0.2"/>
+  </g>
+  
+  <!-- Regional Maps -->
+  <g id="regional-maps">
+    <rect x="550" y="780" width="80" height="60" fill="#87CEEB" opacity="0.5"/>
+    <rect x="650" y="780" width="80" height="60" fill="#87CEEB" opacity="0.5"/>
+    <rect x="750" y="780" width="80" height="60" fill="#87CEEB" opacity="0.5"/>
+    <rect x="850" y="780" width="80" height="60" fill="#87CEEB" opacity="0.5"/>
+    <rect x="950" y="780" width="80" height="60" fill="#87CEEB" opacity="0.5"/>
+    <rect x="1050" y="780" width="80" height="60" fill="#87CEEB" opacity="0.5"/>
+  </g>
+  
+  <!-- Bottom Bar Chart -->
+  <g id="chart-zone-2">
+    <rect x="550" y="1200" width="40" height="120" fill="#4A7C59"/>
+    <rect x="600" y="1180" width="40" height="140" fill="#D2691E"/>
+    <rect x="650" y="1160" width="40" height="160" fill="#CD853F"/>
+    <rect x="700" y="1140" width="40" height="180" fill="#8B7355"/>
+    <rect x="750" y="1170" width="40" height="150" fill="#2C5F6F"/>
+    <rect x="800" y="1190" width="40" height="130" fill="#FFD700"/>
+    <rect x="850" y="1210" width="40" height="110" fill="#4A7C59"/>
+    <rect x="900" y="1200" width="40" height="120" fill="#2E7D32"/>
+  </g>
+  
+  <!-- Donut Charts -->
+  <g id="donut-charts">
+    <circle cx="200" cy="1250" r="60" fill="none" stroke="#4A7C59" stroke-width="30"/>
+    <circle cx="200" cy="1250" r="60" fill="none" stroke="#D2691E" stroke-width="30" stroke-dasharray="94 283" stroke-dashoffset="-47"/>
+    
+    <circle cx="1000" cy="1250" r="60" fill="none" stroke="#8B7355" stroke-width="30"/>
+    <circle cx="1000" cy="1250" r="60" fill="none" stroke="#CD853F" stroke-width="30" stroke-dasharray="113 283" stroke-dashoffset="-56"/>
+  </g>
+  
+  <!-- Placeholder Text Areas -->
+  <g id="text-areas">
+    <text x="60" y="1000" font-family="Arial" font-size="14" fill="#2C3E50">Tourism Statistics</text>
+    <text x="60" y="1020" font-family="Arial" font-size="12" fill="#5A6C7D">Annual Report Data</text>
+    
+    <text x="550" y="1000" font-family="Arial" font-size="14" fill="#2C3E50">Regional Analysis</text>
+    <text x="550" y="1020" font-family="Arial" font-size="12" fill="#5A6C7D">Comparative Metrics</text>
+  </g>
+  
+  <!-- Decorative Elements -->
+  <g id="decorative">
+    <circle cx="1100" cy="200" r="80" fill="#8FBC8F" opacity="0.2"/>
+    <path d="M 1080 180 Q 1100 160, 1120 180" stroke="#4A7C59" stroke-width="3" fill="none"/>
+  </g>
+</svg>

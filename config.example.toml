@@ -1,0 +1,28 @@
+[api]
+anthropic_api_key = "your_anthropic_api_key_here"
+tavily_api_key = "your_tavily_api_key_here"
+stability_api_key = "your_stability_api_key_here"
+
+[langsmith]
+tracing = false
+endpoint = "https://api.smith.langchain.com"
+api_key = "your_langsmith_api_key_here"
+project = "your_project_name"
+
+[models]
+image_to_svg = "claude-sonnet-4-20250514"
+orchestrator = "claude-opus-4-20250514"
+subagent = "claude-sonnet-4-20250514"
+
+[stability]
+width = 1200
+height = 1600
+
+[app]
+max_refinement_rounds = 1
+debug = true
+log_level = "INFO"
+
+[prompts]
+templates_dir = "prompts"
+

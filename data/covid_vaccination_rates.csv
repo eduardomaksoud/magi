@@ -1,0 +1,13 @@
+country,population_millions,fully_vaccinated_percentage,boosted_percentage,region
+United States,331.9,68.5,33.2,Americas
+Brazil,214.3,79.2,42.1,Americas
+India,1408.0,62.4,12.3,Asia
+China,1412.0,89.7,57.2,Asia
+Germany,83.2,76.3,62.4,Europe
+United Kingdom,67.5,75.1,57.8,Europe
+France,65.4,78.2,55.9,Europe
+Japan,125.8,83.1,68.7,Asia
+South Africa,59.3,35.2,12.8,Africa
+Australia,25.7,84.5,71.2,Oceania
+Canada,38.2,82.4,48.9,Americas
+Mexico,128.9,63.7,36.4,Americas

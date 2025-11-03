@@ -1,0 +1,26 @@
+<svg width="480" height="280" xmlns="http://www.w3.org/2000/svg">
+  <!-- Error message: Missing required data -->
+  <rect width="480" height="280" fill="#E8D7C3"/>
+  
+  <!-- Border -->
+  <rect x="10" y="10" width="460" height="260" fill="none" stroke="#2C5F6F" stroke-width="2" rx="8"/>
+  
+  <!-- Warning icon circle -->
+  <circle cx="240" cy="70" r="25" fill="none" stroke="#D2691E" stroke-width="3"/>
+  <text x="240" y="82" font-family="Arial Black" font-size="36" fill="#D2691E" text-anchor="middle">!</text>
+  
+  <!-- Title -->
+  <text x="240" y="125" font-family="Arial Black" font-size="18" fill="#2C3E50" text-anchor="middle">DATA NOT AVAILABLE</text>
+  
+  <!-- Explanation -->
+  <text x="240" y="155" font-family="Arial" font-size="12" fill="#5A6C7D" text-anchor="middle">Tourism Revenue Distribution by Sector</text>
+  <text x="240" y="172" font-family="Arial" font-size="11" fill="#5A6C7D" text-anchor="middle">(Hotels, Restaurants, Transportation, Attractions)</text>
+  
+  <!-- Required data description -->
+  <text x="240" y="200" font-family="Arial" font-size="11" fill="#2C3E50" text-anchor="middle" font-weight="bold">Required Data:</text>
+  <text x="240" y="216" font-family="Arial" font-size="10" fill="#5A6C7D" text-anchor="middle">• Percentage breakdown of tourism revenue by sector</text>
+  <text x="240" y="230" font-family="Arial" font-size="10" fill="#5A6C7D" text-anchor="middle">• Industry reports from UNWTO, WTTC, or national tourism boards</text>
+  
+  <!-- Source note -->
+  <text x="240" y="255" font-family="Arial" font-size="9" fill="#8B7355" text-anchor="middle" font-style="italic">Web search results provided no accessible sector distribution data</text>
+</svg>

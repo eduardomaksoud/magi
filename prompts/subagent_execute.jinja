@@ -1,0 +1,85 @@
+Task: {{ task.content_description }}
+Type: {{ task.type }}
+Task ID: {{ task.id }}
+Dimensions: {{ task.dimensions.width }}x{{ task.dimensions.height }}
+Position: x={{ task.position.x }}, y={{ task.position.y }}
+
+{% if task.type in ['chart', 'stat', 'timeline'] %}
+CRITICAL: DATA VISUALIZATION REQUIREMENTS
+========================================
+You are creating a {{ task.type }} that MUST use real data.
+
+1. **MANDATORY**: Use ONLY real, verifiable data from:
+   - Web search results provided below
+   - CSV data files provided below
+   - Cited statistics with sources
+
+2. **FORBIDDEN**: Do NOT:
+   - Generate fictional/placeholder data
+   - Make up statistics or estimates
+   - Use example numbers without sources
+
+3. **IF NO DATA FOUND**: Create an error message SVG explaining:
+   - What data was searched for
+   - Why it couldn't be found
+   - What sources would be needed
+
+{% else %}
+VISUAL ELEMENT REQUIREMENTS
+===========================
+You are creating a {{ task.type }} (icon/illustration/decorative element).
+
+1. You MAY generate SVG artwork directly
+2. Focus on clean, scalable vector graphics
+3. Ensure visual consistency with the design
+{% endif %}
+
+AESTHETIC REQUIREMENTS
+=====================
+{% if task.style_guidelines %}
+Style Guidelines:
+{{ task.style_guidelines | tojson(indent=2) }}
+
+- **Colors**: Use ONLY these colors: {{ task.style_guidelines.colors | join(', ') }}
+- **Visual Style**: {{ task.style_guidelines.visual_style }}
+- **Fonts**: {{ task.style_guidelines.fonts | tojson }}
+- **Stroke Styles**: {{ task.style_guidelines.stroke_styles | tojson }}
+{% else %}
+- Use professional, clean design
+- Maintain visual consistency
+{% endif %}
+
+{% if web_results %}
+WEB SEARCH RESULTS
+==================
+{% for result in web_results %}
+{{ loop.index }}. **{{ result.title }}**
+   - Snippet: {{ result.snippet }}
+   - URL: {{ result.url }}
+{% endfor %}
+{% endif %}
+
+{% if csv_data %}
+AVAILABLE CSV DATA
+==================
+{% for csv in csv_data %}
+File: {{ csv.filename }}
+Description: {{ csv.description }}
+Columns: {{ csv.columns | join(', ') }}
+Sample Data:
+{{ csv.sample | tojson(indent=2) }}
+{% endfor %}
+{% endif %}
+
+OUTPUT REQUIREMENTS
+===================
+1. Generate clean, valid SVG code
+2. Use exact dimensions specified: {{ task.dimensions.width }}x{{ task.dimensions.height }}
+3. Make it a standalone <svg> element
+4. Include proper labels and legends for data visualizations
+5. Cite data sources in the SVG (as text or comments)
+
+Output ONLY the SVG code:
+<svg width="{{ task.dimensions.width }}" height="{{ task.dimensions.height }}" xmlns="http://www.w3.org/2000/svg">
+  <!-- your SVG content here -->
+</svg>

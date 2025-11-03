@@ -1,0 +1,47 @@
+<svg width="400" height="120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Three category boxes showing top destinations with visitor percentages -->
+  
+  <!-- Rio de Janeiro Box -->
+  <g>
+    <rect x="0" y="0" width="125" height="120" rx="8" fill="#2C5F6F" opacity="0.2"/>
+    <rect x="0" y="0" width="125" height="120" rx="8" fill="none" stroke="#2C5F6F" stroke-width="2"/>
+    
+    <!-- Icon: Beach/Christ the Redeemer representation -->
+    <circle cx="62.5" cy="35" r="15" fill="#87CEEB" opacity="0.3"/>
+    <path d="M 62.5 25 L 62.5 45 M 52.5 35 L 72.5 35" stroke="#2C5F6F" stroke-width="3" stroke-linecap="round"/>
+    
+    <text x="62.5" y="70" font-family="Arial" font-size="12" font-weight="bold" fill="#2C3E50" text-anchor="middle">Rio de Janeiro</text>
+    <text x="62.5" y="95" font-family="Arial" font-size="36" font-weight="bold" fill="#2C5F6F" text-anchor="middle">42%</text>
+  </g>
+  
+  <!-- São Paulo Box -->
+  <g>
+    <rect x="137.5" y="0" width="125" height="120" rx="8" fill="#4A7C59" opacity="0.2"/>
+    <rect x="137.5" y="0" width="125" height="120" rx="8" fill="none" stroke="#4A7C59" stroke-width="2"/>
+    
+    <!-- Icon: City buildings -->
+    <rect x="185" y="30" width="15" height="20" fill="#4A7C59" opacity="0.5"/>
+    <rect x="203" y="25" width="15" height="25" fill="#4A7C59" opacity="0.7"/>
+    <rect x="170" y="35" width="12" height="15" fill="#4A7C59" opacity="0.5"/>
+    
+    <text x="200" y="70" font-family="Arial" font-size="12" font-weight="bold" fill="#2C3E50" text-anchor="middle">São Paulo</text>
+    <text x="200" y="95" font-family="Arial" font-size="36" font-weight="bold" fill="#4A7C59" text-anchor="middle">35%</text>
+  </g>
+  
+  <!-- Amazon Region Box -->
+  <g>
+    <rect x="275" y="0" width="125" height="120" rx="8" fill="#2E7D32" opacity="0.2"/>
+    <rect x="275" y="0" width="125" height="120" rx="8" fill="none" stroke="#2E7D32" stroke-width="2"/>
+    
+    <!-- Icon: Tree/Forest -->
+    <path d="M 337.5 45 L 327.5 35 L 330 35 L 322.5 27 L 325 27 L 317.5 20 L 337.5 20 L 330 27 L 332.5 27 L 325 35 L 327.5 35 Z" fill="#2E7D32" opacity="0.6"/>
+    <path d="M 337.5 45 L 347.5 35 L 345 35 L 352.5 27 L 350 27 L 357.5 20 L 337.5 20 L 345 27 L 342.5 27 L 350 35 L 347.5 35 Z" fill="#2E7D32" opacity="0.6"/>
+    <rect x="335" y="45" width="5" height="8" fill="#8B7355"/>
+    
+    <text x="337.5" y="70" font-family="Arial" font-size="12" font-weight="bold" fill="#2C3E50" text-anchor="middle">Amazon Region</text>
+    <text x="337.5" y="95" font-family="Arial" font-size="36" font-weight="bold" fill="#2E7D32" text-anchor="middle">23%</text>
+  </g>
+  
+  <!-- Data source comment -->
+  <!-- Source: Brazil Tourism Statistics 2023 -->
+</svg>

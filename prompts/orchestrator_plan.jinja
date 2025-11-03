@@ -1,0 +1,57 @@
+User Query: {{ query }}
+
+SVG Draft Structure:
+{{ svg_draft }}
+
+Style Guidelines Extracted from SVG:
+{{ style_guidelines | tojson(indent=2) }}
+
+Task: Plan visualization elements for this infographic.
+
+CRITICAL CONSTRAINT: Create exactly 4-10 visualization tasks (no more, no less).
+- Minimum: 4 elements (fewer looks empty and unprofessional)
+- Maximum: 10 elements (more looks cluttered and overwhelming)
+- Prioritize quality over quantity
+- Each element must serve a clear, distinct purpose
+
+Based on the SVG draft:
+1. The visual style and design patterns
+2. Color palette being used
+3. Typography choices
+4. Overall aesthetic
+
+Create a JSON array of visualization tasks. Each task MUST include:
+- id: unique identifier (e.g., "chart-1", "stat-1")
+- type: "chart", "stat", "timeline", "text", or "icon"
+- position: {x: number, y: number}
+- dimensions: {width: number, height: number}
+- content_description: what data/information to show
+- data_requirements: DETAILED specification of data needed
+
+For data_requirements, you MUST specify:
+{
+  "source_type": "web_search" | "csv" | "both" | "none",
+  "search_queries": ["specific search term 1", "specific search term 2"],
+  "csv_hints": ["renewable energy", "temperature", "covid", etc.],
+  "required_data_points": [
+    "specific metric or statistic needed",
+    "time period required",
+    "geographic scope if applicable"
+  ],
+  "data_type": "time_series" | "comparison" | "single_stat" | "distribution"
+}
+
+IMPORTANT RULES:
+1. For charts, stats, and timelines: ALWAYS specify data_requirements with source_type "web_search" or "csv" or "both"
+2. For icons and decorative elements: source_type can be "none"
+3. Be SPECIFIC in search_queries - include years, metrics, regions
+4. Match data requirements to available CSVs when relevant:
+   - "renewable energy" → renewable_energy_growth.csv
+   - "temperature" or "climate" → global_temperature_anomaly.csv
+   - "covid" or "vaccination" → covid_vaccination_rates.csv
+   - "AI adoption" → ai_adoption_by_industry.csv
+   - "startup funding" → startup_funding_stages.csv
+
+Ensure all tasks will visually harmonize with the extracted style.
+
+Output only the JSON array with 4-10 elements.
