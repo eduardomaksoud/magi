@@ -1,114 +1,51 @@
-"""Interpret visual style preferences from user queries."""
+"""Style interpreter agent that generates SVG template specifications from user queries."""
 
-import re
-
-
-def interpret_style_from_query(query: str) -> dict:
-    """
-    Analyze user query to determine desired visual style.
-    Returns style preferences without making assumptions.
-    """
-    query_lower = query.lower()
-    style_prefs = {}
-    
-    # Color style detection
-    if any(word in query_lower for word in ["neon", "bright", "vibrant", "fluorescent"]):
-        style_prefs["color_style"] = "vibrant"
-    elif any(word in query_lower for word in ["muted", "pastel", "soft", "subtle"]):
-        style_prefs["color_style"] = "muted"
-    elif any(word in query_lower for word in ["dark", "black", "monochrome"]):
-        style_prefs["color_style"] = "dark"
-    
-    # Visual style detection
-    if any(word in query_lower for word in ["cartoon", "comic", "playful", "fun"]):
-        style_prefs["visual_style"] = "cartoon"
-    elif any(word in query_lower for word in ["professional", "business", "corporate"]):
-        style_prefs["visual_style"] = "professional"
-    elif any(word in query_lower for word in ["minimalist", "clean", "simple"]):
-        style_prefs["visual_style"] = "minimalist"
-    elif any(word in query_lower for word in ["detailed", "complex", "intricate"]):
-        style_prefs["visual_style"] = "detailed"
-    elif any(word in query_lower for word in ["retro", "vintage", "classic"]):
-        style_prefs["visual_style"] = "retro"
-    elif any(word in query_lower for word in ["modern", "contemporary", "sleek"]):
-        style_prefs["visual_style"] = "modern"
-    
-    # Dimension preferences
-    if any(word in query_lower for word in ["3d", "three dimensional", "depth"]):
-        style_prefs["dimension"] = "3d"
-    elif any(word in query_lower for word in ["flat", "2d"]):
-        style_prefs["dimension"] = "flat"
-    
-    # Decoration level
-    if any(word in query_lower for word in ["ornate", "decorative", "embellished"]):
-        style_prefs["decoration"] = "high"
-    elif any(word in query_lower for word in ["plain", "unadorned"]):
-        style_prefs["decoration"] = "minimal"
-    
-    return style_prefs
+from langchain_anthropic import ChatAnthropic
+from langchain_core.messages import HumanMessage
+from utils.config_loader import ConfigLoader
+from utils.prompt_loader import PromptLoader
+from utils.json_parser import extract_json
 
 
-def generate_style_prompt(query: str, style_prefs: dict) -> str:
-    """
-    Build Stability AI prompt based on query intent.
-    No hardcoded styles - purely based on query analysis.
-    """
-    base_prompt = f"Create an infographic template for: {query}"
+class StyleInterpreter:
+    def __init__(self):
+        config = ConfigLoader()
+        model_name = config.get("models", "style_interpreter")
+        
+        self.llm = ChatAnthropic(
+            model=model_name,
+            anthropic_api_key=config.get_api_key(),
+            max_tokens=2048,
+            temperature=0.7
+        )
+        
+        self.prompt_loader = PromptLoader()
     
-    if not style_prefs:
-        return base_prompt
-    
-    style_additions = []
-    
-    if "color_style" in style_prefs:
-        if style_prefs["color_style"] == "vibrant":
-            style_additions.append("with vibrant, bright colors")
-        elif style_prefs["color_style"] == "muted":
-            style_additions.append("with muted, subtle colors")
-        elif style_prefs["color_style"] == "dark":
-            style_additions.append("with dark, monochromatic palette")
-    
-    if "visual_style" in style_prefs:
-        style_additions.append(f"in a {style_prefs['visual_style']} style")
-    
-    if "dimension" in style_prefs:
-        style_additions.append(f"using {style_prefs['dimension']} graphics")
-    
-    if "decoration" in style_prefs:
-        if style_prefs["decoration"] == "high":
-            style_additions.append("with decorative elements")
-        elif style_prefs["decoration"] == "minimal":
-            style_additions.append("with minimal decoration")
-    
-    if style_additions:
-        return f"{base_prompt}, {', '.join(style_additions)}"
-    
-    return base_prompt
+    def interpret_query(self, query: str) -> dict:
+        prompt = self.prompt_loader.load(
+            "style_interpreter.jinja",
+            query=query
+        )
+        
+        response = self.llm.invoke([HumanMessage(content=prompt)])
+        return extract_json(response.content)
 
 
-def generate_negative_prompt(style_prefs: dict) -> str | None:
-    """
-    Generate negative prompt only if query implies restrictions.
-    """
-    if not style_prefs:
-        return None
+def create_style_interpreter_node():
+    interpreter = StyleInterpreter()
     
-    negatives = []
+    def style_interpreter_node(state):
+        query = state.get("query", "")
+        
+        style_spec = interpreter.interpret_query(query)
+        
+        state["style_specification"] = style_spec
+        
+        print(f"✓ Style interpretation complete")
+        print(f"  Style: {style_spec.get('visual_style', 'N/A')}")
+        print(f"  Colors: {len(style_spec.get('color_palette', []))} colors")
+        print(f"  Layout: {style_spec.get('layout_structure', {}).get('type', 'N/A')}")
+        
+        return state
     
-    # Only add negatives if there's a clear opposite preference
-    if style_prefs.get("color_style") == "muted":
-        negatives.append("neon colors, bright colors")
-    elif style_prefs.get("color_style") == "vibrant":
-        negatives.append("dull colors, grayscale")
-    
-    if style_prefs.get("visual_style") == "professional":
-        negatives.append("cartoon, comic")
-    elif style_prefs.get("visual_style") == "cartoon":
-        negatives.append("photorealistic, corporate")
-    
-    if style_prefs.get("dimension") == "flat":
-        negatives.append("3d effects, depth")
-    elif style_prefs.get("dimension") == "3d":
-        negatives.append("flat design")
-    
-    return ", ".join(negatives) if negatives else None
+    return style_interpreter_node

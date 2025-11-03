@@ -1,0 +1,43 @@
+Evaluate this base SVG template using BINARY or TERNARY classifications:
+
+SVG Content:
+{{ svg_content }}
+
+Style Specification:
+{{ style_spec | tojson(indent=2) }}
+
+Evaluate:
+
+1. **Structure Clarity**: Is the SVG structure clear and organized?
+   - Options: "CLEAN", "MODERATE", "COMPLEX"
+
+2. **Workability**: Can subagents easily add content to this SVG?
+   - Options: "WORKABLE", "CHALLENGING", "DIFFICULT"
+
+3. **Element Spacing**: Are sections properly spaced?
+   - Options: "PROPER", "TIGHT", "OVERLAPPING"
+
+4. **Technical Validity**: Is the SVG technically sound?
+   - Options: "VALID", "MINOR_ISSUES", "INVALID"
+
+5. **Simplification Needed**: Should we simplify this SVG?
+   - Options: "NO", "RECOMMENDED", "REQUIRED"
+
+6. **Impossible Elements**: Are there visual elements that subagents CANNOT handle?
+   Check for:
+   - Detailed geographic maps (no map generation tools available)
+   - Complex 3D visualizations
+   - Photorealistic elements
+   - Intricate patterns requiring specialized tools
+
+Return ONLY valid JSON (no markdown):
+{
+  "structure": "CLEAN|MODERATE|COMPLEX",
+  "workability": "WORKABLE|CHALLENGING|DIFFICULT",
+  "spacing": "PROPER|TIGHT|OVERLAPPING",
+  "technical": "VALID|MINOR_ISSUES|INVALID",
+  "simplification": "NO|RECOMMENDED|REQUIRED",
+  "impossible_elements": ["list elements subagents CANNOT create"],
+  "critical_issues": ["list only CRITICAL problems"],
+  "overall_verdict": "ACCEPTABLE|NEEDS_WORK|REGENERATE"
+}

@@ -1,0 +1,86 @@
+<svg width="760" height="160" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="760" height="160" fill="#FFFFFF" rx="8"/>
+  
+  <!-- Decorative gradient border -->
+  <defs>
+    <linearGradient id="techGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#6C63FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00D9FF;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0A2463;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3E92CC;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Top accent line -->
+  <rect width="760" height="3" fill="url(#techGrad)"/>
+  
+  <!-- Title -->
+  <text x="30" y="40" font-family="Inter, sans-serif" font-size="28" font-weight="700" fill="#0A2463">
+    2023: AI Maturity &amp; Integration
+  </text>
+  
+  <!-- Metric 1: Adoption Rate -->
+  <g transform="translate(30, 70)">
+    <circle cx="15" cy="15" r="12" fill="#6C63FF" opacity="0.2"/>
+    <circle cx="15" cy="15" r="8" fill="#6C63FF"/>
+    <text x="35" y="13" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#0A2463">
+      65%
+    </text>
+    <text x="35" y="28" font-family="Roboto, sans-serif" font-size="12" font-weight="400" fill="#3E92CC">
+      Enterprise Adoption
+    </text>
+  </g>
+  
+  <!-- Metric 2: Market Size -->
+  <g transform="translate(220, 70)">
+    <circle cx="15" cy="15" r="12" fill="#00D9FF" opacity="0.2"/>
+    <circle cx="15" cy="15" r="8" fill="#00D9FF"/>
+    <text x="35" y="13" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#0A2463">
+      $196B
+    </text>
+    <text x="35" y="28" font-family="Roboto, sans-serif" font-size="12" font-weight="400" fill="#3E92CC">
+      Global Market Value
+    </text>
+  </g>
+  
+  <!-- Metric 3: Investment -->
+  <g transform="translate(420, 70)">
+    <circle cx="15" cy="15" r="12" fill="#3E92CC" opacity="0.2"/>
+    <circle cx="15" cy="15" r="8" fill="#3E92CC"/>
+    <text x="35" y="13" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#0A2463">
+      $67B
+    </text>
+    <text x="35" y="28" font-family="Roboto, sans-serif" font-size="12" font-weight="400" fill="#3E92CC">
+      VC Investment
+    </text>
+  </g>
+  
+  <!-- Metric 4: Workforce Impact -->
+  <g transform="translate(610, 70)">
+    <circle cx="15" cy="15" r="12" fill="#6C63FF" opacity="0.2"/>
+    <circle cx="15" cy="15" r="8" fill="#6C63FF"/>
+    <text x="35" y="13" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#0A2463">
+      38%
+    </text>
+    <text x="35" y="28" font-family="Roboto, sans-serif" font-size="12" font-weight="400" fill="#3E92CC">
+      Jobs Augmented
+    </text>
+  </g>
+  
+  <!-- Bottom metrics bar -->
+  <g transform="translate(30, 115)">
+    <rect width="700" height="30" fill="#F0F4F8" rx="4"/>
+    <text x="15" y="20" font-family="Roboto, sans-serif" font-size="12" font-weight="400" fill="#0A2463">
+      Key Milestone: ChatGPT reaches 100M users in 2 months | 
+      <tspan fill="#3E92CC">Source: McKinsey, Gartner, PitchBook 2023</tspan>
+    </text>
+  </g>
+  
+  <!-- Decorative circuit elements -->
+  <circle cx="740" cy="20" r="3" fill="#00D9FF" opacity="0.3"/>
+  <circle cx="750" cy="30" r="2" fill="#6C63FF" opacity="0.3"/>
+  <line x1="740" y1="20" x2="750" y2="30" stroke="#3E92CC" stroke-width="0.5" opacity="0.2"/>
+</svg>

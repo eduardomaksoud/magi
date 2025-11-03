@@ -118,13 +118,18 @@ def create_svg_viability_check_node():
     def svg_viability_check(state):
         if not state.get("svg_draft"):
             raise ValueError("No SVG draft in state")
-        if not state.get("base_image_path"):
-            raise ValueError("No base image path in state")
         
-        viability_result = evaluator.evaluate_svg_viability(
-            state["svg_draft"], 
-            state["base_image_path"]
+        svg_content = state["svg_draft"]
+        style_spec = state.get("style_specification", {})
+        
+        viability_prompt = evaluator.prompt_loader.load(
+            "svg_viability_simple.jinja",
+            svg_content=svg_content,
+            style_spec=style_spec
         )
+        
+        response = evaluator.llm.invoke([HumanMessage(content=viability_prompt)])
+        viability_result = extract_json(response.content)
         
         state["svg_viability_score"] = viability_result
         state["svg_viability_issues"] = viability_result.get("critical_issues", [])

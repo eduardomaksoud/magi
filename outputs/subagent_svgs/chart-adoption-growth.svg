@@ -1,0 +1,82 @@
+<svg width="480" height="160" xmlns="http://www.w3.org/2000/svg">
+  <!-- Data Source: ai_adoption_by_industry.csv - AI adoption rates 2021-2023 -->
+  
+  <!-- Background -->
+  <rect width="480" height="160" fill="#F0F4F8"/>
+  
+  <!-- Title -->
+  <text x="240" y="20" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0A2463" text-anchor="middle">
+    AI Adoption Growth Trajectory 2021
+  </text>
+  
+  <!-- Subtitle -->
+  <text x="240" y="36" font-family="Inter, sans-serif" font-size="10" font-weight="400" fill="#3E92CC" text-anchor="middle">
+    Tech Subsectors Baseline (2021 Adoption Rates)
+  </text>
+  
+  <!-- Chart Area -->
+  <g transform="translate(40, 50)">
+    
+    <!-- Grid Lines -->
+    <line x1="0" y1="0" x2="0" y2="90" stroke="#0A2463" stroke-width="2" opacity="0.3"/>
+    <line x1="0" y1="90" x2="400" y2="90" stroke="#0A2463" stroke-width="2" opacity="0.3"/>
+    
+    <!-- Y-axis labels -->
+    <text x="-8" y="5" font-family="Inter, sans-serif" font-size="10" fill="#0A2463" text-anchor="end">75%</text>
+    <text x="-8" y="50" font-family="Inter, sans-serif" font-size="10" fill="#0A2463" text-anchor="end">60%</text>
+    <text x="-8" y="93" font-family="Inter, sans-serif" font-size="10" fill="#0A2463" text-anchor="end">45%</text>
+    
+    <!-- Technology Sector Bar (75%) -->
+    <rect x="20" y="0" width="100" height="20" rx="4" fill="url(#techGradient)"/>
+    <text x="125" y="14" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0A2463">Technology 75%</text>
+    
+    <!-- Financial Services Bar (65%) -->
+    <rect x="20" y="35" width="80" height="20" rx="4" fill="url(#finGradient)"/>
+    <text x="105" y="49" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0A2463">Financial 65%</text>
+    
+    <!-- Healthcare Bar (45%) -->
+    <rect x="20" y="70" width="50" height="20" rx="4" fill="url(#healthGradient)"/>
+    <text x="75" y="84" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0A2463">Healthcare 45%</text>
+    
+    <!-- Growth Indicators (arrows showing trajectory) -->
+    <g opacity="0.5">
+      <!-- Tech growth arrow -->
+      <path d="M 125 10 L 155 10" stroke="#00D9FF" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M 150 7 L 155 10 L 150 13" fill="#00D9FF"/>
+      <text x="160" y="14" font-family="Inter, sans-serif" font-size="9" fill="#3E92CC">+17.3%</text>
+      
+      <!-- Financial growth arrow -->
+      <path d="M 105 45 L 145 45" stroke="#00D9FF" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M 140 42 L 145 45 L 140 48" fill="#00D9FF"/>
+      <text x="150" y="49" font-family="Inter, sans-serif" font-size="9" fill="#3E92CC">+26.2%</text>
+      
+      <!-- Healthcare growth arrow -->
+      <path d="M 75 80 L 135 80" stroke="#00D9FF" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M 130 77 L 135 80 L 130 83" fill="#00D9FF"/>
+      <text x="140" y="84" font-family="Inter, sans-serif" font-size="9" fill="#3E92CC">+57.8%</text>
+    </g>
+  </g>
+  
+  <!-- Data Source Citation -->
+  <text x="240" y="152" font-family="Inter, sans-serif" font-size="8" fill="#3E92CC" text-anchor="middle" opacity="0.7">
+    Source: ai_adoption_by_industry.csv (2021 baseline data)
+  </text>
+  
+  <!-- Gradients -->
+  <defs>
+    <linearGradient id="techGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#3E92CC;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#6C63FF;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="finGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#3E92CC;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#6C63FF;stop-opacity:0.8" />
+    </linearGradient>
+    
+    <linearGradient id="healthGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#3E92CC;stop-opacity:0.6" />
+      <stop offset="100%" style="stop-color:#6C63FF;stop-opacity:0.6" />
+    </linearGradient>
+  </defs>
+</svg>

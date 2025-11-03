@@ -27,37 +27,16 @@ class OrchestratorAgent:
         self.config = config
         self.prompt_loader = PromptLoader()
     
-    def convert_png_to_svg(self, image_path: str) -> str:
-        """Convert PNG infographic template to SVG."""
-        with open(image_path, "rb") as image_file:
-            image_data = base64.b64encode(image_file.read()).decode("utf-8")
-        
+    def create_base_svg_template(self, query: str, style_spec: dict) -> str:
+        """Create base SVG template directly from style specification."""
         prompt = self.prompt_loader.load(
-            "image_to_svg.jinja",
-            task="Convert the provided infographic template image to clean SVG code"
+            "create_base_svg.jinja",
+            query=query,
+            style_spec=style_spec
         )
         
-        message_content = [
-            {
-                "type": "text",
-                "text": prompt
-            },
-            {
-                "type": "image",
-                "source": {
-                    "type": "base64",
-                    "media_type": "image/png",
-                    "data": image_data
-                }
-            }
-        ]
-        
-        message = HumanMessage(content=message_content)
-        response = self.llm.invoke([message])
-        
-        svg_content = self._extract_svg(response.content)
-        
-        return svg_content
+        response = self.llm.invoke([HumanMessage(content=prompt)])
+        return self._extract_svg(response.content)
     
     def _extract_svg(self, content: str) -> str:
         """Extract SVG content from LLM response."""
@@ -128,48 +107,21 @@ class OrchestratorAgent:
         
         return state
     
-    def compose_final_svg(self, state):
-        compose_llm = ChatAnthropic(
-            model=self.config.get("models", "orchestrator"),
-            anthropic_api_key=self.config.get_api_key(),
-            max_tokens=16384,
-            temperature=0.2
-        )
-        
-        sources = state.get("sources", [])
-        if sources:
-            from tools.citation_manager import CitationManager
-            citation_manager = CitationManager()
-            unique_sources = citation_manager.merge_sources([sources])
-        else:
-            unique_sources = []
-        
+    def create_gpt5_prompt(self, state):
+        """Create the composition prompt for GPT-5 final image generation."""
         prompt = self.prompt_loader.load(
-            "orchestrator_compose.jinja",
-            svg_draft=state["svg_draft"],
-            subagent_results=state["subagent_results"],
-            visual_consistency_scores=state.get("visual_consistency_scores", {}),
-            sources=unique_sources
+            "gpt5_composition.jinja",
+            base_svg=state["svg_draft"],
+            subagent_svgs=state["subagent_results"],
+            style_guidelines=state.get("style_guidelines", {})
         )
         
-        response = compose_llm.invoke([HumanMessage(content=prompt)])
-        
-        svg_content = self._extract_svg(response.content)
-        state["final_svg"] = svg_content
-        
-        from pathlib import Path
-        output_dir = Path("outputs/final")
-        output_dir.mkdir(parents=True, exist_ok=True)
-        
-        svg_path = output_dir / f"infographic_{state['query'][:30].replace(' ', '_')}.svg"
-        with open(svg_path, "w") as f:
-            f.write(svg_content)
-        
-        state["final_svg_path"] = str(svg_path)
+        state["gpt5_prompt"] = prompt
         
         from utils.reference_tracker import generate_references_file
         ref_path = generate_references_file(state, output_dir="outputs/final")
         print(f"✓ References saved to: {ref_path}")
+        print(f"✓ GPT-5 composition prompt created")
         
         return state
     
@@ -248,26 +200,29 @@ class OrchestratorAgent:
         return state
 
 
-def create_png_to_svg_node():
+def create_base_svg_node():
     orchestrator = OrchestratorAgent()
     
-    def png_to_svg_node(state):
-        if not state.get("base_image_path"):
-            raise ValueError("No base image path in state")
+    def base_svg_node(state):
+        query = state.get("query", "")
+        style_spec = state.get("style_specification", {})
         
-        svg_draft = orchestrator.convert_png_to_svg(state["base_image_path"])
+        svg_draft = orchestrator.create_base_svg_template(query, style_spec)
         
         output_dir = Path("outputs/svg_drafts")
         output_dir.mkdir(parents=True, exist_ok=True)
         
-        svg_path = output_dir / f"{Path(state['base_image_path']).stem}.svg"
+        safe_query = "".join(c for c in query if c.isalnum() or c in (' ', '-', '_')).rstrip()
+        svg_path = output_dir / f"{safe_query[:50]}_base.svg"
         with open(svg_path, "w") as f:
             f.write(svg_draft)
         
         state["svg_draft"] = svg_draft
+        print(f"✓ Created base SVG template")
+        
         return state
     
-    return png_to_svg_node
+    return base_svg_node
 
 
 def create_orchestrator_nodes():
@@ -276,7 +231,7 @@ def create_orchestrator_nodes():
     return {
         "plan": orchestrator.plan_visualizations,
         "review": orchestrator.review_outputs,
-        "compose": orchestrator.compose_final_svg,
+        "create_gpt5_prompt": orchestrator.create_gpt5_prompt,
         "quality_check": orchestrator.quality_check
     }
 

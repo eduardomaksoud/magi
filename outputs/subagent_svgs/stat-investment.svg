@@ -1,0 +1,20 @@
+<svg width="200" height="120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="200" height="120" fill="#F0F4F8" rx="8"/>
+  
+  <!-- Accent border -->
+  <rect x="1" y="1" width="198" height="118" fill="none" stroke="#00D9FF" stroke-width="2" rx="8" opacity="0.3"/>
+  
+  <!-- Warning icon -->
+  <circle cx="100" cy="35" r="12" fill="none" stroke="#3E92CC" stroke-width="2"/>
+  <text x="100" y="42" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#3E92CC" text-anchor="middle">!</text>
+  
+  <!-- Error message -->
+  <text x="100" y="62" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0A2463" text-anchor="middle">Data Not Available</text>
+  
+  <text x="100" y="76" font-family="Inter, sans-serif" font-size="8" font-weight="400" fill="#3E92CC" text-anchor="middle">AI Investment 2022</text>
+  
+  <text x="100" y="88" font-family="Inter, sans-serif" font-size="7" font-weight="400" fill="#0A2463" text-anchor="middle" opacity="0.7">Sources needed:</text>
+  <text x="100" y="98" font-family="Inter, sans-serif" font-size="7" font-weight="400" fill="#0A2463" text-anchor="middle" opacity="0.7">Investment databases,</text>
+  <text x="100" y="108" font-family="Inter, sans-serif" font-size="7" font-weight="400" fill="#0A2463" text-anchor="middle" opacity="0.7">venture capital reports</text>
+</svg>

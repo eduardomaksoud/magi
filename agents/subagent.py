@@ -132,7 +132,17 @@ def execute_subagent_task(state):
     with open(svg_path, "w") as f:
         f.write(result["svg"])
     
-    return_data = {"subagent_results": {task_id: result["svg"]}}
+    return_data = {
+        "subagent_results": {task_id: result["svg"]},
+        "subagent_metadata": {
+            task_id: {
+                "type": task.get("type"),
+                "description": task.get("content_description"),
+                "sources": result.get("sources", []),
+                "used_csv": result["metadata"].get("used_csv", [])
+            }
+        }
+    }
     
     if result.get("sources"):
         return_data["sources"] = result["sources"]

@@ -1,0 +1,37 @@
+Analyze this user query and generate an SVG template specification:
+
+User Query: {{ query }}
+
+Generate a detailed SVG template specification that includes:
+
+1. **Visual Style**: What aesthetic should the infographic have? (modern, vintage, playful, corporate, etc.)
+2. **Color Palette**: Suggest 3-5 primary colors (hex codes) based on the topic and mood
+3. **Layout Structure**: Describe the template layout (header, sections, footer)
+4. **Typography**: Font choices and hierarchy
+5. **Dimensions**: Recommended SVG dimensions (width x height)
+
+Return ONLY valid JSON (no markdown):
+{
+  "visual_style": "description of overall aesthetic",
+  "color_palette": ["#hex1", "#hex2", "#hex3", "#hex4", "#hex5"],
+  "layout_structure": {
+    "type": "single_column" | "two_column" | "grid" | "timeline",
+    "sections": ["header", "main_content", "footer"],
+    "spacing": "tight" | "moderate" | "spacious"
+  },
+  "typography": {
+    "title_font": "font name",
+    "body_font": "font name",
+    "sizes": {
+      "title": number,
+      "subtitle": number,
+      "body": number,
+      "caption": number
+    }
+  },
+  "dimensions": {
+    "width": number,
+    "height": number
+  },
+  "design_notes": "any specific design considerations for this topic"
+}

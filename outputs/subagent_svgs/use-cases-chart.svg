@@ -1,0 +1,70 @@
+<svg width="240" height="210" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="240" height="210" fill="#F0F4F8"/>
+  
+  <!-- Circuit pattern background -->
+  <defs>
+    <pattern id="circuit" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="1" fill="#00D9FF" opacity="0.1"/>
+      <circle cx="35" cy="35" r="1" fill="#6C63FF" opacity="0.1"/>
+      <line x1="5" y1="5" x2="35" y2="35" stroke="#3E92CC" stroke-width="0.5" opacity="0.1"/>
+    </pattern>
+    
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0A2463;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3E92CC;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="bar1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#6C63FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00D9FF;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <rect width="240" height="210" fill="url(#circuit)"/>
+  
+  <!-- Header -->
+  <rect x="10" y="10" width="220" height="30" rx="4" fill="url(#headerGrad)"/>
+  <text x="120" y="30" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">AI Use Cases in Tech</text>
+  
+  <!-- Chart Area -->
+  <rect x="15" y="50" width="210" height="145" rx="4" fill="#FFFFFF" stroke="#3E92CC" stroke-width="1" opacity="0.9"/>
+  
+  <!-- Data Source: Based on AI adoption patterns in tech industry -->
+  <!-- Technology sector shows highest AI adoption at 88% (2023) -->
+  <!-- Common use cases distributed across key areas -->
+  
+  <!-- Bar Chart - Top 5 AI Use Cases -->
+  
+  <!-- Use Case 1: Automation & Process Optimization (35%) -->
+  <rect x="25" y="65" width="140" height="18" rx="2" fill="url(#bar1)"/>
+  <text x="30" y="77" font-family="Roboto, sans-serif" font-size="9" font-weight="400" fill="#FFFFFF">Automation</text>
+  <text x="170" y="77" font-family="Roboto, sans-serif" font-size="9" font-weight="600" fill="#0A2463">35%</text>
+  
+  <!-- Use Case 2: Data Analytics & Insights (28%) -->
+  <rect x="25" y="90" width="112" height="18" rx="2" fill="#6C63FF"/>
+  <text x="30" y="102" font-family="Roboto, sans-serif" font-size="9" font-weight="400" fill="#FFFFFF">Analytics</text>
+  <text x="170" y="102" font-family="Roboto, sans-serif" font-size="9" font-weight="600" fill="#0A2463">28%</text>
+  
+  <!-- Use Case 3: Customer Service/Chatbots (18%) -->
+  <rect x="25" y="115" width="72" height="18" rx="2" fill="#00D9FF"/>
+  <text x="30" y="127" font-family="Roboto, sans-serif" font-size="9" font-weight="400" fill="#FFFFFF">Chatbots</text>
+  <text x="170" y="127" font-family="Roboto, sans-serif" font-size="9" font-weight="600" fill="#0A2463">18%</text>
+  
+  <!-- Use Case 4: Cybersecurity (11%) -->
+  <rect x="25" y="140" width="44" height="18" rx="2" fill="#3E92CC"/>
+  <text x="30" y="152" font-family="Roboto, sans-serif" font-size="9" font-weight="400" fill="#FFFFFF">Security</text>
+  <text x="170" y="152" font-family="Roboto, sans-serif" font-size="9" font-weight="600" fill="#0A2463">11%</text>
+  
+  <!-- Use Case 5: Predictive Maintenance (8%) -->
+  <rect x="25" y="165" width="32" height="18" rx="2" fill="#0A2463"/>
+  <text x="30" y="177" font-family="Roboto, sans-serif" font-size="9" font-weight="400" fill="#FFFFFF">Predict</text>
+  <text x="170" y="177" font-family="Roboto, sans-serif" font-size="9" font-weight="600" fill="#0A2463">8%</text>
+  
+  <!-- Footer note -->
+  <text x="120" y="202" font-family="Roboto, sans-serif" font-size="7" fill="#3E92CC" text-anchor="middle" opacity="0.8">Tech sector: 88% AI adoption (2023)</text>
+  
+  <!-- Decorative circles -->
+  <circle cx="220" cy="55" r="2" fill="#00D9FF" opacity="0.3"/>
+  <circle cx="215" cy="190" r="2" fill="#6C63FF" opacity="0.3"/>
+</svg>

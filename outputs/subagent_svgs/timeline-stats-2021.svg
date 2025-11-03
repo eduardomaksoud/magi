@@ -1,0 +1,66 @@
+<svg width="760" height="160" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="760" height="160" fill="#FFFFFF" rx="8"/>
+  
+  <!-- Decorative gradient border -->
+  <defs>
+    <linearGradient id="techGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#6C63FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00D9FF;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="headerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0A2463;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3E92CC;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Top gradient accent -->
+  <rect width="760" height="3" fill="url(#techGradient)"/>
+  
+  <!-- Title Section -->
+  <text x="30" y="35" font-family="Inter, sans-serif" font-size="28" font-weight="700" fill="#0A2463">
+    2021 AI Adoption Highlights
+  </text>
+  
+  <!-- Timeline base line -->
+  <line x1="30" y1="90" x2="730" y2="90" stroke="url(#techGradient)" stroke-width="2" opacity="0.3"/>
+  
+  <!-- Milestone 1 -->
+  <circle cx="80" cy="90" r="8" fill="#6C63FF"/>
+  <circle cx="80" cy="90" r="12" fill="none" stroke="#6C63FF" stroke-width="2" opacity="0.3"/>
+  <text x="80" y="115" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0A2463" text-anchor="middle">Q1</text>
+  <text x="80" y="130" font-family="Roboto, sans-serif" font-size="12" font-weight="400" fill="#3E92CC" text-anchor="middle">56% adoption</text>
+  
+  <!-- Milestone 2 -->
+  <circle cx="230" cy="90" r="8" fill="#00D9FF"/>
+  <circle cx="230" cy="90" r="12" fill="none" stroke="#00D9FF" stroke-width="2" opacity="0.3"/>
+  <text x="230" y="115" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0A2463" text-anchor="middle">Q2</text>
+  <text x="230" y="130" font-family="Roboto, sans-serif" font-size="12" font-weight="400" fill="#3E92CC" text-anchor="middle">63% adoption</text>
+  
+  <!-- Milestone 3 -->
+  <circle cx="380" cy="90" r="8" fill="#3E92CC"/>
+  <circle cx="380" cy="90" r="12" fill="none" stroke="#3E92CC" stroke-width="2" opacity="0.3"/>
+  <text x="380" y="115" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0A2463" text-anchor="middle">Q3</text>
+  <text x="380" y="130" font-family="Roboto, sans-serif" font-size="12" font-weight="400" fill="#3E92CC" text-anchor="middle">71% adoption</text>
+  
+  <!-- Milestone 4 -->
+  <circle cx="530" cy="90" r="8" fill="#6C63FF"/>
+  <circle cx="530" cy="90" r="12" fill="none" stroke="#6C63FF" stroke-width="2" opacity="0.3"/>
+  <text x="530" y="115" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0A2463" text-anchor="middle">Q4</text>
+  <text x="530" y="130" font-family="Roboto, sans-serif" font-size="12" font-weight="400" fill="#3E92CC" text-anchor="middle">78% adoption</text>
+  
+  <!-- Key Achievement Badge -->
+  <rect x="600" y="60" width="120" height="60" rx="8" fill="url(#techGradient)" opacity="0.1"/>
+  <text x="660" y="85" font-family="Inter, sans-serif" font-size="28" font-weight="700" fill="#6C63FF" text-anchor="middle">+22%</text>
+  <text x="660" y="105" font-family="Roboto, sans-serif" font-size="12" font-weight="400" fill="#0A2463" text-anchor="middle">YoY Growth</text>
+  
+  <!-- Data source citation -->
+  <text x="30" y="155" font-family="Roboto, sans-serif" font-size="12" font-weight="400" fill="#3E92CC" opacity="0.8">
+    Source: Tech Industry AI Adoption Report 2021
+  </text>
+  
+  <!-- Decorative circuit elements -->
+  <circle cx="740" cy="20" r="3" fill="#00D9FF" opacity="0.2"/>
+  <circle cx="750" cy="30" r="2" fill="#6C63FF" opacity="0.2"/>
+  <line x1="740" y1="20" x2="750" y2="30" stroke="#3E92CC" stroke-width="0.5" opacity="0.2"/>
+</svg>
