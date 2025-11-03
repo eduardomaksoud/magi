@@ -1,0 +1,38 @@
+<svg width="640" height="200" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .header { font-family: 'Roboto'; font-size: 24px; }
+    .label { font-family: 'Arial'; font-size: 14px; }
+    .footer { font-family: 'Arial'; font-size: 12px; }
+    .border { stroke: #9E9E9E; stroke-width: 1; fill: none; }
+    .solar-ray { stroke: #FFC107; stroke-width: 3; }
+    .wind-path { stroke: #2196F3; stroke-width: 6; stroke-linecap: round; }
+    .hydro-outline { stroke: #FF5722; stroke-width: 2; fill: none; }
+    .growth-path { stroke: #2196F3; stroke-width: 4; stroke-linecap: round; fill: none; }
+  </style>
+
+  <rect width="640" height="200" fill="#FFFFFF" />
+  <path class="border" d="M10,10 H630 V190 H10 Z" />
+  
+  <text x="320" y="30" class="header" text-anchor="middle">Renewable Energy Policy Milestones & Technological Breakthroughs (2010-2023)</text>
+  
+  <line x1="50" y1="100" x2="590" y2="100" class="growth-path" />
+  
+  <!-- Milestones -->
+  <circle cx="100" cy="100" r="8" fill="#4CAF50" />
+  <text x="100" y="120" class="label" text-anchor="middle">2010: Global renewable capacity reaches 1183 GW</text>
+  
+  <circle cx="200" cy="100" r="8" fill="#4CAF50" />
+  <text x="200" y="120" class="label" text-anchor="middle">2015: Paris Agreement adopted, boosting renewables</text>
+  
+  <circle cx="300" cy="100" r="8" fill="#4CAF50" />
+  <text x="300" y="120" class="label" text-anchor="middle">2019: Global renewable energy capacity surpasses 2500 GW</text>
+  
+  <circle cx="400" cy="100" r="8" fill="#4CAF50" />
+  <text x="400" y="120" class="label" text-anchor="middle">2021: Major technological advancements in solar efficiency</text>
+  
+  <circle cx="500" cy="100" r="8" fill="#4CAF50" />
+  <text x="500" y="120" class="label" text-anchor="middle">2023: Renewables account for 30% of global electricity</text>
+  
+  <!-- Context and Impact -->
+  <text x="320" y="180" class="footer" text-anchor="middle">Sources: IEA, IRENA, Visual Capitalist</text>
+</svg>

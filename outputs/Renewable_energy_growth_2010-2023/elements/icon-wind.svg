@@ -1,0 +1,21 @@
+<svg width="160" height="140" xmlns="http://www.w3.org/2000/svg">
+  <!-- Wind energy icon representation -->
+  <path d="M20,70 C40,30 80,30 100,70 C120,110 140,110 160,70" 
+        fill="none" 
+        stroke="#2196F3" 
+        stroke-width="6" 
+        stroke-linecap="round"/>
+  <path d="M20,80 C40,40 80,40 100,80 C120,120 140,120 160,80" 
+        fill="none" 
+        stroke="#2196F3" 
+        stroke-width="6" 
+        stroke-linecap="round"/>
+  <path d="M20,90 C40,50 80,50 100,90 C120,130 140,130 160,90" 
+        fill="none" 
+        stroke="#2196F3" 
+        stroke-width="6" 
+        stroke-linecap="round"/>
+  <text x="80" y="130" font-family="Arial" font-size="12" fill="#000000" text-anchor="middle">Wind Energy</text>
+  <!-- Data source citation -->
+  <text x="80" y="10" font-family="Arial" font-size="10" fill="#9E9E9E" text-anchor="middle">Data Source: OpenAI</text>
+</svg>

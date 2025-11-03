@@ -1,6 +1,6 @@
 import json
-from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import HumanMessage
+from utils.llm_factory import create_llm
 from utils.prompt_loader import PromptLoader
 from utils.config_loader import ConfigLoader
 from langchain_core.tools import Tool
@@ -13,15 +13,7 @@ from tools.citation_manager import CitationManager
 
 class SubAgent:
     def __init__(self):
-        config = ConfigLoader()
-        model_name = config.get("models", "subagent")
-        
-        self.llm = ChatAnthropic(
-            model=model_name,
-            anthropic_api_key=config.get_api_key(),
-            max_tokens=4096,
-            temperature=0.3
-        )
+        self.llm = create_llm("subagent", max_tokens=4096, temperature=0.3)
         
         self.tools = [
             search_web_tool,

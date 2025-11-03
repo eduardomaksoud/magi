@@ -2,8 +2,8 @@ import re
 import base64
 from pathlib import Path
 from typing import TypedDict
-from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import HumanMessage
+from utils.llm_factory import create_llm
 from utils.prompt_loader import PromptLoader
 from utils.config_loader import ConfigLoader
 from utils.json_parser import extract_json
@@ -14,17 +14,8 @@ class OrchestratorState(TypedDict):
 
 class OrchestratorAgent:
     def __init__(self):
-        config = ConfigLoader()
-        model_name = config.get("models", "orchestrator")
-        
-        self.llm = ChatAnthropic(
-            model=model_name,
-            anthropic_api_key=config.get_api_key(),
-            max_tokens=8192,
-            temperature=0.2
-        )
-        
-        self.config = config
+        self.llm = create_llm("orchestrator", max_tokens=8192, temperature=0.2)
+        self.config = ConfigLoader()
         self.prompt_loader = PromptLoader()
     
     def create_base_svg_template(self, query: str, style_spec: dict) -> str:

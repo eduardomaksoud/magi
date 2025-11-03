@@ -1,0 +1,7 @@
+<svg width="720" height="50" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="50" fill="#F5F5F5"/>
+  <text x="10" y="20" font-family="Montserrat, sans-serif" font-size="24" fill="#4CAF50">Renewable Energy Capacity Increase</text>
+  <text x="10" y="40" font-family="Roboto, sans-serif" font-size="14" fill="#000">Data not found for the requested statistic.</text>
+  <text x="10" y="55" font-family="Roboto, sans-serif" font-size="12" fill="#000">Searched for: Overall percentage increase in renewable energy capacity (solar, wind, hydro) from 2010 to 2023.</text>
+  <text x="10" y="70" font-family="Roboto, sans-serif" font-size="12" fill="#000">Sources needed: IRENA, IEA, or relevant renewable energy statistics.</text>
+</svg>

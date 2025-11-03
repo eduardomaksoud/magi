@@ -1,23 +1,14 @@
 """Style interpreter agent that generates SVG template specifications from user queries."""
 
-from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import HumanMessage
-from utils.config_loader import ConfigLoader
+from utils.llm_factory import create_llm
 from utils.prompt_loader import PromptLoader
 from utils.json_parser import extract_json
 
 
 class StyleInterpreter:
     def __init__(self):
-        config = ConfigLoader()
-        model_name = config.get("models", "style_interpreter")
-        
-        self.llm = ChatAnthropic(
-            model=model_name,
-            anthropic_api_key=config.get_api_key(),
-            max_tokens=2048,
-            temperature=0.7
-        )
+        self.llm = create_llm("style_interpreter", max_tokens=2048, temperature=0.7)
         
         self.prompt_loader = PromptLoader()
     

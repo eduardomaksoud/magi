@@ -1,0 +1,13 @@
+<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Solar energy icon -->
+  <circle cx="50" cy="50" r="20" fill="#FFC107" stroke="#9E9E9E" stroke-width="1"/>
+  <line x1="50" y1="10" x2="50" y2="0" stroke="#FFC107" stroke-width="3"/>
+  <line x1="50" y1="90" x2="50" y2="100" stroke="#FFC107" stroke-width="3"/>
+  <line x1="10" y1="50" x2="0" y2="50" stroke="#FFC107" stroke-width="3"/>
+  <line x1="90" y1="50" x2="100" y2="50" stroke="#FFC107" stroke-width="3"/>
+  <line x1="15" y1="15" x2="7" y2="7" stroke="#FFC107" stroke-width="3"/>
+  <line x1="85" y1="15" x2="93" y2="7" stroke="#FFC107" stroke-width="3"/>
+  <line x1="15" y1="85" x2="7" y2="93" stroke="#FFC107" stroke-width="3"/>
+  <line x1="85" y1="85" x2="93" y2="93" stroke="#FFC107" stroke-width="3"/>
+  <text x="50" y="95" font-family="Arial" font-size="12" text-anchor="middle" fill="#000000">Solar Power</text>
+</svg>
