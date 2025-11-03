@@ -125,7 +125,7 @@ def execute_subagent_task(state):
     task_id = result["task_id"]
     
     from pathlib import Path
-    output_dir = Path("outputs/subagent_svgs")
+    output_dir = Path(state.get("output_dir", "outputs/current")) / "elements"
     output_dir.mkdir(parents=True, exist_ok=True)
     
     svg_path = output_dir / f"{task_id}.svg"

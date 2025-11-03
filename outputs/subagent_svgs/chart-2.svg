@@ -1,0 +1,87 @@
+<svg width="900" height="350" xmlns="http://www.w3.org/2000/svg">
+  <!-- Data Source: renewable_energy_growth.csv (2010-2023) -->
+  
+  <!-- Background -->
+  <rect width="900" height="350" fill="#FFFFFF"/>
+  
+  <!-- Title -->
+  <text x="450" y="30" font-family="Inter, sans-serif" font-size="28" font-weight="600" fill="#34495E" text-anchor="middle">
+    Renewable Energy Mix Evolution
+  </text>
+  
+  <!-- Chart Area Background -->
+  <rect x="80" y="60" width="740" height="220" fill="#FFFFFF" stroke="#34495E" stroke-width="0.5" opacity="0.1" rx="5"/>
+  
+  <!-- Grid Lines -->
+  <g opacity="0.2">
+    <line x1="80" y1="115" x2="820" y2="115" stroke="#34495E" stroke-width="0.5" stroke-dasharray="2,2"/>
+    <line x1="80" y1="170" x2="820" y2="170" stroke="#34495E" stroke-width="0.5" stroke-dasharray="2,2"/>
+    <line x1="80" y1="225" x2="820" y2="225" stroke="#34495E" stroke-width="0.5" stroke-dasharray="2,2"/>
+  </g>
+  
+  <!-- Y-axis labels (GW) -->
+  <text x="70" y="65" font-family="Inter, sans-serif" font-size="12" fill="#34495E" text-anchor="end">1600</text>
+  <text x="70" y="120" font-family="Inter, sans-serif" font-size="12" fill="#34495E" text-anchor="end">1200</text>
+  <text x="70" y="175" font-family="Inter, sans-serif" font-size="12" fill="#34495E" text-anchor="end">800</text>
+  <text x="70" y="230" font-family="Inter, sans-serif" font-size="12" fill="#34495E" text-anchor="end">400</text>
+  <text x="70" y="285" font-family="Inter, sans-serif" font-size="12" fill="#34495E" text-anchor="end">0</text>
+  
+  <!-- Y-axis label -->
+  <text x="25" y="170" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#34495E" text-anchor="middle" transform="rotate(-90 25 170)">
+    Capacity (GW)
+  </text>
+  
+  <!-- Stacked Area Chart -->
+  <!-- Data points: 2010 (40, 198, 945), 2012 (100, 283, 990), 2014 (177, 370, 1055) -->
+  <!-- Scale: 1600 GW = 220px height, Years span 740px width -->
+  
+  <!-- Hydro (bottom layer - green) -->
+  <path d="M 80,280 L 80,150.125 L 450,143.25 L 820,135.125 L 820,280 Z" 
+        fill="#27AE60" opacity="0.8"/>
+  
+  <!-- Wind (middle layer - blue) -->
+  <path d="M 80,150.125 L 80,122.875 L 450,104.375 L 820,83.375 L 820,135.125 Z" 
+        fill="#3498DB" opacity="0.8"/>
+  
+  <!-- Solar (top layer - orange) -->
+  <path d="M 80,122.875 L 80,117.375 L 450,90.625 L 820,59.125 L 820,83.375 Z" 
+        fill="#F39C12" opacity="0.8"/>
+  
+  <!-- X-axis labels -->
+  <text x="80" y="300" font-family="Inter, sans-serif" font-size="12" fill="#34495E" text-anchor="middle">2010</text>
+  <text x="450" y="300" font-family="Inter, sans-serif" font-size="12" fill="#34495E" text-anchor="middle">2012</text>
+  <text x="820" y="300" font-family="Inter, sans-serif" font-size="12" fill="#34495E" text-anchor="middle">2014</text>
+  
+  <!-- Legend -->
+  <g transform="translate(80, 315)">
+    <!-- Solar -->
+    <rect x="0" y="0" width="20" height="12" fill="#F39C12" opacity="0.8" rx="2"/>
+    <text x="25" y="10" font-family="Inter, sans-serif" font-size="12" fill="#34495E">Solar</text>
+    
+    <!-- Wind -->
+    <rect x="100" y="0" width="20" height="12" fill="#3498DB" opacity="0.8" rx="2"/>
+    <text x="125" y="10" font-family="Inter, sans-serif" font-size="12" fill="#34495E">Wind</text>
+    
+    <!-- Hydro -->
+    <rect x="200" y="0" width="20" height="12" fill="#27AE60" opacity="0.8" rx="2"/>
+    <text x="225" y="10" font-family="Inter, sans-serif" font-size="12" fill="#34495E">Hydro</text>
+    
+    <!-- Data Source -->
+    <text x="350" y="10" font-family="Inter, sans-serif" font-size="10" fill="#34495E" opacity="0.6">
+      Source: renewable_energy_growth.csv
+    </text>
+  </g>
+  
+  <!-- Data point markers -->
+  <circle cx="80" cy="117.375" r="3" fill="#F39C12" opacity="1"/>
+  <circle cx="450" cy="90.625" r="3" fill="#F39C12" opacity="1"/>
+  <circle cx="820" cy="59.125" r="3" fill="#F39C12" opacity="1"/>
+  
+  <circle cx="80" cy="122.875" r="3" fill="#3498DB" opacity="1"/>
+  <circle cx="450" cy="104.375" r="3" fill="#3498DB" opacity="1"/>
+  <circle cx="820" cy="83.375" r="3" fill="#3498DB" opacity="1"/>
+  
+  <circle cx="80" cy="150.125" r="3" fill="#27AE60" opacity="1"/>
+  <circle cx="450" cy="143.25" r="3" fill="#27AE60" opacity="1"/>
+  <circle cx="820" cy="135.125" r="3" fill="#27AE60" opacity="1"/>
+</svg>

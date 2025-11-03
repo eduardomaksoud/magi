@@ -8,9 +8,7 @@ def generate_references_file(state: InfographicState, output_dir: str = "outputs
     query = state.get("query", "Unknown Query")
     subagent_metadata = state.get("subagent_metadata", {})
     
-    safe_query = "".join(c for c in query if c.isalnum() or c in (' ', '-', '_')).rstrip()
-    filename = f"{safe_query[:30].replace(' ', '_')}_references.md"
-    filepath = Path(output_dir) / filename
+    filepath = Path(output_dir) / "references.md"
     
     with open(filepath, "w") as f:
         f.write(f"# Data Sources for: {query}\n\n")

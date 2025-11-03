@@ -107,23 +107,6 @@ class OrchestratorAgent:
         
         return state
     
-    def create_gpt5_prompt(self, state):
-        """Create the composition prompt for GPT-5 final image generation."""
-        prompt = self.prompt_loader.load(
-            "gpt5_composition.jinja",
-            base_svg=state["svg_draft"],
-            subagent_svgs=state["subagent_results"],
-            style_guidelines=state.get("style_guidelines", {})
-        )
-        
-        state["gpt5_prompt"] = prompt
-        
-        from utils.reference_tracker import generate_references_file
-        ref_path = generate_references_file(state, output_dir="outputs/final")
-        print(f"✓ References saved to: {ref_path}")
-        print(f"✓ GPT-5 composition prompt created")
-        
-        return state
     
     def _extract_svg(self, content: str) -> str:
         svg_start = content.find('<svg')
@@ -209,11 +192,10 @@ def create_base_svg_node():
         
         svg_draft = orchestrator.create_base_svg_template(query, style_spec)
         
-        output_dir = Path("outputs/svg_drafts")
+        output_dir = Path(state.get("output_dir", "outputs/current"))
         output_dir.mkdir(parents=True, exist_ok=True)
         
-        safe_query = "".join(c for c in query if c.isalnum() or c in (' ', '-', '_')).rstrip()
-        svg_path = output_dir / f"{safe_query[:50]}_base.svg"
+        svg_path = output_dir / "base_template.svg"
         with open(svg_path, "w") as f:
             f.write(svg_draft)
         
@@ -229,9 +211,6 @@ def create_orchestrator_nodes():
     orchestrator = OrchestratorAgent()
     
     return {
-        "plan": orchestrator.plan_visualizations,
-        "review": orchestrator.review_outputs,
-        "create_gpt5_prompt": orchestrator.create_gpt5_prompt,
-        "quality_check": orchestrator.quality_check
+        "plan": orchestrator.plan_visualizations
     }
 

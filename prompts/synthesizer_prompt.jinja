@@ -1,0 +1,26 @@
+Create a professional infographic about: {{ query }}
+
+The infographic should visualize the following data elements:
+
+{% for task_id, metadata in subagent_metadata.items() %}
+{{ loop.index }}. **{{ task_id }}** ({{ metadata.type }}):
+   {{ metadata.description }}
+   {% if metadata.used_csv %}
+   Data from: {{ metadata.used_csv | join(', ') }}
+   {% endif %}
+
+{% endfor %}
+
+Style Guidelines:
+{{ style_guidelines | tojson(indent=2) }}
+
+Requirements:
+- Create a polished, professional infographic image
+- Include ALL {{ subagent_metadata | length }} data elements listed above
+- Use the specified color palette and visual style
+- Ensure clear data visualization with proper labels
+- Make text readable and well-sized
+- Maintain proper spacing between elements
+- Include data source citations at the bottom
+
+Generate a complete, production-ready infographic image.

@@ -1,4 +1,4 @@
-"""Main entry point for the LangGraph multi-agent infographic system."""
+"""Main entry point for the simplified LangGraph multi-agent infographic system."""
 
 import os
 from pathlib import Path
@@ -17,16 +17,20 @@ def setup_langsmith(config: ConfigLoader):
         print("✅ LangSmith tracing enabled")
 
 
-def create_output_directories():
+def create_output_directories(query: str):
+    """Create organized output directory for this specific query."""
+    safe_query = "".join(c for c in query if c.isalnum() or c in (' ', '-', '_')).rstrip()
+    query_dir = f"outputs/{safe_query[:50].replace(' ', '_')}"
+    
     directories = [
-        "outputs/svg_drafts",
-        "outputs/subagent_svgs",
-        "outputs/final",
+        f"{query_dir}/elements",
         "data"
     ]
     
     for dir_path in directories:
         Path(dir_path).mkdir(parents=True, exist_ok=True)
+    
+    return query_dir
 
 
 def main():
@@ -39,7 +43,6 @@ def main():
         return
     
     setup_langsmith(config)
-    create_output_directories()
     
     if len(sys.argv) > 1:
         query = " ".join(sys.argv[1:])
@@ -50,32 +53,24 @@ def main():
         print("❌ Please provide a topic for the infographic.")
         return
     
+    query_dir = create_output_directories(query)
+    
     print(f"\n🚀 Creating infographic for: {query}")
-    print("This may take a few minutes...\n")
+    print(f"📁 Output folder: {query_dir}")
+    print("Simplified workflow: Style → Base SVG → Plan → Execute → Synthesize\n")
     
     graph = create_infographic_workflow()
     
     initial_state: InfographicState = {
         "query": query,
+        "output_dir": query_dir,
         "style_specification": None,
         "svg_draft": None,
         "visualization_tasks": None,
         "subagent_results": None,
         "subagent_metadata": None,
-        "refinement_round": 0,
-        "refinement_feedback": None,
-        "needs_refinement": False,
         "style_guidelines": None,
-        "cross_element_feedback": None,
         "sources": [],
-        "visual_consistency_scores": None,
-        "svg_viability_score": {},
-        "svg_viability_issues": [],
-        "needs_svg_simplification": False,
-        "quality_score": None,
-        "quality_warnings": None,
-        "final_quality_verdict": None,
-        "final_quality_issues": None,
         "gpt5_prompt": None,
         "final_image_path": None
     }
@@ -83,31 +78,23 @@ def main():
     try:
         for step in graph.stream(initial_state):
             for node_name, node_state in step.items():
-                if node_name == "style_interpreter":
-                    pass
-                elif node_name == "create_base_svg":
-                    pass
-                elif node_name == "orchestrator_plan":
+                if node_name == "orchestrator_plan":
                     task_count = len(node_state.get("visualization_tasks", []))
                     print(f"✓ Planned {task_count} visualization elements")
                 elif node_name == "execute_subagent":
                     print("  - Executing subagent task...")
-                elif node_name == "orchestrator_review":
-                    print("✓ Review complete")
-                elif node_name == "create_gpt5_prompt":
-                    pass
-                elif node_name == "gpt5_generate":
-                    pass
-                elif node_name == "evaluate_final":
-                    pass
-                elif node_name == "quality_check":
-                    pass
         
         last_node = list(step.keys())[0] if step else None
         final_path = step.get(last_node, {}).get("final_image_path") if last_node else None
         
         if final_path:
             print(f"\n✅ Infographic saved to: {final_path}")
+            
+            # Show references file
+            safe_query = "".join(c for c in query if c.isalnum() or c in (' ', '-', '_')).rstrip()
+            ref_path = f"outputs/final/{safe_query[:30].replace(' ', '_')}_references.md"
+            if Path(ref_path).exists():
+                print(f"📚 References: {ref_path}")
         else:
             print("\n❌ Failed to generate infographic")
             
