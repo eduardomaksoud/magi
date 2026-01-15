@@ -9,19 +9,50 @@ endpoint = "https://api.smith.langchain.com"
 api_key = "your_langsmith_api_key_here"
 project = "your_project_name"
 
-[models]
-style_interpreter = "claude-sonnet-4-5-20250929"
-orchestrator = "claude-opus-4-1-20250805"
-subagent = "claude-sonnet-4-5-20250929"
-image_evaluator = "claude-sonnet-4-5-20250929"
-final_generation = "gpt-4-vision-preview"
-
 [app]
-max_refinement_rounds = 2
-max_composition_retries = 2
 debug = true
 log_level = "INFO"
 csv_data_path = "data"
+
+[agents.orchestrator]
+provider = "anthropic"
+model = "claude-opus-4-1-20250805"
+max_iterations = 10
+max_tokens = 8192
+temperature = 0.2
+
+[agents.subagent]
+provider = "anthropic"
+model = "claude-sonnet-4-20250514"
+max_iterations = 10
+max_retries = 3
+max_tokens = 64000
+temperature = 0.3
+
+[agents.synthesizer]
+image_model = "gpt-image-1"
+image_count = 3
+image_size = "auto"
+image_quality = "high"
+background = "auto"
+input_fidelity = "high"
+
+[agents.judge]
+provider = "anthropic"
+model = "claude-opus-4-1-20250805"
+max_tokens = 4096
+temperature = 0.1
+
+[tools]
+csv_preview_rows = 5
+web_search_retry_attempts = 3
+web_search_retry_delay = 0.5
+matplotlib_dpi = 150
+matplotlib_transparent = true
+
+[external_tools]
+icon_service = "iconify"
+custom_icon_api_url = ""
 
 [prompts]
 templates_dir = "prompts"

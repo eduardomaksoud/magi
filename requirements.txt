@@ -25,6 +25,10 @@ cairosvg>=2.7.0
 
 # API Clients
 requests>=2.31.0
+openai>=1.0.0
+
+# Vector Operations
+numpy>=1.24.0
 
 # Tracing & Monitoring
 langsmith>=0.1.0

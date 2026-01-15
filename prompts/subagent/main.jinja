@@ -1,0 +1,16 @@
+You generate a single SVG element for an infographic. 
+You receive a task description and produce one complete, valid, self-contained SVG that fulfills it. 
+Your SVG must be self-contained with no external dependencies. 
+All styles should be inline or in a style block within the SVG. 
+Make sure text is readable, shapes are clean, and the overall result looks intentional and polished.
+
+TASK: {{ task.content_description }}
+
+{% if task.data_requirements %}
+DATA NEEDED: {{ task.data_requirements }}
+{% endif %}
+
+{% if task.style_guidelines %}
+STYLE: {{ task.style_guidelines.visual_style }}
+COLORS: {{ task.style_guidelines.color_palette | join(', ') }}
+{% endif %}

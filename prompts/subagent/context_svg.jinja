@@ -1,0 +1,19 @@
+Based on the gathered data and context below, generate a complete SVG visualization.
+
+TASK: {{ task.content_description }}
+TYPE: {{ task.type }}
+
+{% if search_results %}
+SEARCH RESULTS:
+{% for result in search_results %}
+{{ result }}
+{% endfor %}
+{% endif %}
+
+{% if conversation_summary %}
+RECENT CONVERSATION:
+{{ conversation_summary }}
+{% endif %}
+
+Generate an SVG that visualizes this data appropriately. Include proper styling, labels, and make it readable.
+

@@ -48,3 +48,7 @@ htmlcov/
 *.log
 logs/
 
+
+# Generated outputs and data
+outputs/
+data/
