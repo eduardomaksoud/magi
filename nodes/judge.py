@@ -10,10 +10,8 @@ import json
 
 
 class JudgeEvaluation(BaseModel):
-    composition: int = Field(ge=1, le=5)
-    clarity: int = Field(ge=1, le=5)
-    visual_appeal: int = Field(ge=1, le=5)
-    data_presentation: int = Field(ge=1, le=5)
+    effectiveness: int = Field(ge=1, le=5)
+    visual_quality: int = Field(ge=1, le=5)
     creativity: int = Field(ge=1, le=5)
     reasoning: str
 
@@ -116,10 +114,8 @@ def _evaluate_single_infographic(query: str, image_path: str, number: int, confi
     result = evaluation.model_dump()
     
     result["total_score"] = sum([
-        result["composition"],
-        result["clarity"],
-        result["visual_appeal"],
-        result["data_presentation"],
+        result["effectiveness"],
+        result["visual_quality"],
         result["creativity"]
     ])
     

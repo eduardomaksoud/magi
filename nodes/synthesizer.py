@@ -16,7 +16,7 @@ def synthesize(state):
     query = state.get("query", "")
     subagent_results = state.get("subagent_results", {})
     output_dir = state.get("output_dir", "outputs/current")
-    overall_description = state.get("overall_infographic_description", query)
+    integration_plan = state.get("integration_plan", "Compose elements into a cohesive infographic")
     
     output_path = Path(output_dir)
     output_path.mkdir(parents=True, exist_ok=True)
@@ -63,7 +63,7 @@ def synthesize(state):
     components_text = "\n\n".join(component_descriptions)
     prompt = prompt_loader.load("synthesizer/main.jinja", 
                                      query=query,
-                                     overall_description=overall_description,
+                                     integration_plan=integration_plan,
                                      components_text=components_text)
 
     try:
