@@ -21,15 +21,11 @@ def deep_merge_dicts(left: dict | None, right: dict | None) -> dict:
 class InfographicState(TypedDict):
     query: str
     output_dir: str | None
-    overall_infographic_description: str | None
-    style_specification: dict | None
+    integration_plan: str | None
     visualization_tasks: list[dict] | None
     subagent_results: Annotated[dict[str, str] | None, deep_merge_dicts]
     subagent_metadata: Annotated[dict[str, dict] | None, deep_merge_dicts]
-    style_guidelines: dict | None
-    sources: Annotated[list[dict] | None, add]
     candidate_paths: list[str] | None
-    needs_judgment: bool | None
     judgment: dict | None
     final_image_path: str | None
 
@@ -55,15 +51,11 @@ def create_initial_state(query: str, output_dir: str) -> InfographicState:
     return InfographicState(
         query=query,
         output_dir=output_dir,
-        overall_infographic_description=None,
-        style_specification=None,
+        integration_plan=None,
         visualization_tasks=None,
         subagent_results=None,
         subagent_metadata=None,
-        style_guidelines=None,
-        sources=[],
         candidate_paths=None,
-        needs_judgment=None,
         judgment=None,
         final_image_path=None
     )
