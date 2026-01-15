@@ -1,7 +1,6 @@
 Based on the gathered data and context below, generate a complete SVG visualization.
 
-TASK: {{ task.content_description }}
-TYPE: {{ task.type }}
+TASK: {{ task.description }}
 
 {% if search_results %}
 SEARCH RESULTS:
@@ -15,5 +14,5 @@ RECENT CONVERSATION:
 {{ conversation_summary }}
 {% endif %}
 
-Generate an SVG that visualizes this data appropriately. Include proper styling, labels, and make it readable.
+Generate an SVG that visualizes this data appropriately. Include proper styling, labels, and make it readable. If you found data with sources, include small source attributions in the SVG (e.g., "Source: Dreams.co.uk" in font-size 10-12px near relevant statistics).
 
