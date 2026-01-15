@@ -1,7 +1,12 @@
-from langchain_core.tools import Tool
+from langchain_core.tools import StructuredTool
+from pydantic import BaseModel, Field
 from tools.tool_wrapper import standardize_tool_response
 import xml.etree.ElementTree as ET
 import re
+
+
+class ValidateSVGInput(BaseModel):
+    svg_code: str = Field(description="The complete SVG code string to validate, including <svg> tags")
 
 
 @standardize_tool_response
@@ -104,9 +109,10 @@ def validate_svg_code(svg_code: str):
     return result
 
 
-validate_svg = Tool(
+validate_svg = StructuredTool.from_function(
+    func=validate_svg_code,
     name="validate_svg",
     description="Validate SVG code for structural correctness, required attributes, and common issues. Returns validation results with specific errors and warnings. Use this to check your generated SVG before finalizing.",
-    func=lambda svg_code: validate_svg_code(svg_code)
+    args_schema=ValidateSVGInput
 )
 

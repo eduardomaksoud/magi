@@ -6,23 +6,14 @@ from utils.prompt_loader import PromptLoader
 import os
 
 
-class StyleSpecification(BaseModel):
-    visual_style: str
-    color_palette: list[str]
-    layout_type: str
-
-
 class VisualizationTask(BaseModel):
     id: str
-    type: str
-    data_requirements: str
-    content_description: str
+    description: str
 
 
 class OrchestratorPlan(BaseModel):
-    overall_description: str
-    style_specification: StyleSpecification
-    visualization_tasks: list[VisualizationTask]
+    tasks: list[VisualizationTask]
+    integration_plan: str
 
 
 def plan(state):
@@ -46,17 +37,11 @@ def plan(state):
     
     plan_data = structured_llm.invoke([HumanMessage(content=plan_prompt)])
     
-    visualization_tasks = [task.model_dump() for task in plan_data.visualization_tasks]
-    style_spec = plan_data.style_specification.model_dump()
-    overall_description = plan_data.overall_description
+    tasks = [task.model_dump() for task in plan_data.tasks]
+    integration_plan = plan_data.integration_plan
     
-    
-    for task in visualization_tasks:
-        task["style_guidelines"] = style_spec
-    
-    state["visualization_tasks"] = visualization_tasks
-    state["style_specification"] = style_spec
-    state["overall_infographic_description"] = overall_description
+    state["visualization_tasks"] = tasks
+    state["integration_plan"] = integration_plan
     state["subagent_results"] = {}
     
     return state

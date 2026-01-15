@@ -46,12 +46,13 @@ def synthesize(state):
             
             with open(png_path, "rb") as f:
                 file_data = f.read()
+                image_index = len(component_files)
                 component_files.append((png_path, file_data))
             
             task = tasks_by_id.get(task_id, {})
             task_type = task.get('type', 'element')
             desc = task.get('content_description', task_id)
-            component_descriptions.append(f"[{task_type.upper()}] {task_id}: {desc}")
+            component_descriptions.append(f"IMAGE {image_index}: [{task_type.upper()}] {task_id}\n{desc}")
             
         except Exception:
             pass

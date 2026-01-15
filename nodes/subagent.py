@@ -6,7 +6,7 @@ from utils.llm_factory import create_llm
 from utils.prompt_loader import PromptLoader
 from utils.svg_utils import SVGExtractor, extract_svg_from_messages
 from utils.config_loader import ConfigLoader
-from tools.search_web_for_factual_grounding import search_web_for_factual_grounding
+from tools.search_web_for_factual_grounding import search_web_for_factual_grounding, set_current_task_id
 from tools.execute_matplotlib_code_tool import execute_matplotlib_code_tool
 from tools.get_icons_from_iconify_api import get_icons_from_iconify_api
 from tools.validate_svg import validate_svg
@@ -31,6 +31,9 @@ def execute(state):
     max_tokens = config.get("agents", "subagent", "max_tokens", default=64000)
     temperature = config.get("agents", "subagent", "temperature", default=0.3)
     max_iterations = config.get("agents", "subagent", "max_iterations", default=10)
+    
+    # Set the current task ID for source attribution
+    set_current_task_id(task_id)
     
     tools = [
         # list_available_csv_files_from_local_directory,
