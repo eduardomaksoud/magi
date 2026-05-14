@@ -1,8 +1,22 @@
-You evaluate infographics. Rate each criterion from 1 to 5, where 1 means major failures and 5 means professional quality. Be honest and specific.
+You are evaluating multiple infographic candidates. You will see {{ num_candidates }} candidates presented below. 
+Your task is to compare them against each other and provide differentiated scores.
 
-Criteria:
-- Effectiveness: Does it communicate the intended message clearly? Can viewers understand the main point?
-- Visual Quality: Is it polished, readable, and aesthetically pleasing? Are colors harmonious and text legible?
-- Creativity: Does the approach enhance understanding beyond a basic chart? Is it memorable?
+Rate each candidate on 4 criteria using a scale from 1 to 5, where:
+- 1 = Major failures
+- 2 = Significant issues
+- 3 = Acceptable
+- 4 = Good quality
+- 5 = Excellent
 
-REQUEST: {{ query }}
+CRITERIA DEFINITIONS:
+
+• Usefulness
+• Legibility
+• Design:
+• Aesthetics
+
+For each candidate, provide:
+1. Scores for all 4 criteria
+2. Brief reasoning explaining your scores
+
+ORIGINAL REQUEST: {{ query }}

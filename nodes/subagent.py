@@ -1,145 +1,102 @@
-from langchain_core.messages import HumanMessage, ToolMessage
-from langchain.agents import create_agent
-from langgraph.errors import GraphRecursionError
-from pydantic import BaseModel, Field
-from utils.llm_factory import create_llm
-from utils.prompt_loader import PromptLoader
-from utils.svg_utils import SVGExtractor, extract_svg_from_messages
-from utils.config_loader import ConfigLoader
-from tools.search_web_for_factual_grounding import search_web_for_factual_grounding, set_current_task_id
-from tools.execute_matplotlib_code_tool import execute_matplotlib_code_tool
-from tools.get_icons_from_iconify_api import get_icons_from_iconify_api
-from tools.validate_svg import validate_svg
+import os
+import time
 from pathlib import Path
 
+from langchain.agents import create_agent
+from langchain_core.messages import HumanMessage
 
-class SVGOutput(BaseModel):
-    svg_code: str = Field(description="Complete SVG code including <svg> tags with xmlns, width, height attributes and all visual elements")
+from utils.config_loader import ConfigLoader
+from utils.llm_factory import create_llm
+from utils.prompt_loader import load_prompt
+from utils.sources import extract_sources_from_messages
+from utils.svg_utils import convert_svg_to_png, get_svg_from_last_ai_message, resolve_matplotlib_refs
+from utils.tracer import extract_metrics_from_messages, serialize_messages_for_trace
+from tools.analyze_svg_with_vision import analyze_svg_with_vision
+from tools.execute_matplotlib_code import execute_matplotlib_code
+from tools.get_icons_from_iconify_api import get_icons_from_iconify_api
+from tools.search_for_dataset import search_for_dataset
+from tools.search_web_for_factual_grounding import search_web_for_factual_grounding
+
+TOOLS = [
+    search_web_for_factual_grounding,
+    search_for_dataset,
+    execute_matplotlib_code,
+    get_icons_from_iconify_api,
+    analyze_svg_with_vision,
+]
 
 
 def execute(state):
+    os.environ['INFOGRAPHIC_OUTPUT_DIR'] = state["output_dir"]
     config = ConfigLoader()
-    prompt_loader = PromptLoader()
-    svg_extractor = SVGExtractor()
-    
-    task = state.get("task")
-    if not task:
-        return {}
-    
-    task_id = task.get("id", "unknown")
-    max_retries = config.get("agents", "subagent", "max_retries", default=1)
-    max_tokens = config.get("agents", "subagent", "max_tokens", default=64000)
-    temperature = config.get("agents", "subagent", "temperature", default=0.3)
-    max_iterations = config.get("agents", "subagent", "max_iterations", default=10)
-    
-    # Set the current task ID for source attribution
-    set_current_task_id(task_id)
-    
-    tools = [
-        # list_available_csv_files_from_local_directory,
-        # load_csv_from_local_directory,
-        search_web_for_factual_grounding,
-        execute_matplotlib_code_tool,
-        get_icons_from_iconify_api,
-        validate_svg,
-        # analyze_svg_with_vision,  # Disabled: causes recursion loops and adds cost
-    ]
-    
-    for attempt in range(max_retries):
-        messages = []
-        llm = None
-        try:
-            llm = create_llm("subagent", max_tokens=max_tokens, temperature=temperature)
-            agent = create_agent(model=llm, tools=tools)
-            
-            prompt = prompt_loader.load("subagent/main.jinja", task=task, query=state["query"])
-            
-            try:
-                for chunk in agent.stream(
-                    {"messages": [HumanMessage(content=prompt)]},
-                    config={"recursion_limit": max_iterations}
-                ):
-                    if "messages" in chunk:
-                        messages.extend(chunk["messages"])
-            except GraphRecursionError as e:
-                print(f"⚠️  Recursion limit hit for {task_id}, using gathered data to generate SVG...")
-            
-            svg_content = extract_svg_from_messages(messages, svg_extractor)
-            
-            if not svg_content and llm:
-                svg_content = generate_svg_from_context(llm, messages, task)
-            
-            if not svg_content:
-                raise ValueError("No SVG content generated")
-            
-            svg_dir = Path(state.get("output_dir", "outputs/current")) / "elements" / "svg"
-            svg_dir.mkdir(parents=True, exist_ok=True)
-            svg_path = svg_dir / f"{task_id}.svg"
-            
-            with open(svg_path, "w") as f:
-                f.write(svg_content)
-            
-            return {
-                "subagent_results": {task_id: svg_content},
-                "subagent_metadata": {
-                    task_id: {
-                        "type": task.get("type"),
-                        "description": task.get("content_description"),
-                        "status": "success"
-                    }
-                }
-            }
-            
-        except Exception as e:
-            if attempt < max_retries - 1:
-                continue
-            print(f"⚠️  Failed {task_id}: {str(e)}, generating fallback SVG...")
-            fallback_svg = generate_fallback_svg(task)
-            return {
-                "subagent_results": {task_id: fallback_svg},
-                "subagent_metadata": {
-                    task_id: {
-                        "type": task.get("type"),
-                        "description": task.get("content_description"),
-                        "status": "error"
-                    }
-                }
-            }
+    task = state["task"]
+    task_id = task["id"]
 
-
-def generate_svg_from_context(llm, messages, task):
-    prompt_loader = PromptLoader()
-    
-    conversation_summary = "\n".join([
-        f"{type(m).__name__}: {str(m.content)[:200] if hasattr(m, 'content') else ''}"
-        for m in messages[-5:]
-        if hasattr(m, 'content')
-    ])
-    
-    svg_prompt = prompt_loader.load(
-        "subagent/context_svg.jinja",
-        task=task,
-        conversation_summary=conversation_summary if conversation_summary.strip() else None
-    )
-    
-    structured_llm = llm.with_structured_output(SVGOutput)
-    
     try:
-        svg_result = structured_llm.invoke([HumanMessage(content=svg_prompt)])
-        return svg_result.svg_code
+        max_iterations = config.get("agents", "subagent", "max_iterations", default=10)
+        llm = create_llm("subagent", max_tokens=config.get("agents", "subagent", "max_tokens", default=16000))
+        agent = create_agent(model=llm, tools=TOOLS)
+        prompt = load_prompt("subagent/main.jinja", task=task, query=state["query"])
+        recursion_limit = max_iterations * 2 + 1
+
+        print(f"  [{task_id}] starting: {task.get('description', '')[:80]}", flush=True)
+        start = time.time()
+        messages = _invoke_agent(agent, [HumanMessage(content=prompt)], recursion_limit, task_id)
+        elapsed = time.time() - start
+        print(f"  [{task_id}] done in {elapsed:.0f}s", flush=True)
+
+        svg_content = get_svg_from_last_ai_message(messages) or ""
+        if svg_content:
+            _save_svg(svg_content, state["output_dir"], task_id)
+
+        return {
+            "subagent_results": {task_id: svg_content},
+            "subagent_metadata": {
+                task_id: {
+                    "status": "success" if svg_content else "failed",
+                    "sources": extract_sources_from_messages(messages),
+                    "metrics": extract_metrics_from_messages(messages, elapsed),
+                    "conversation": serialize_messages_for_trace(messages),
+                }
+            },
+        }
     except Exception as e:
-        print(f"⚠️  Structured output failed, using fallback: {str(e)}")
-        return generate_fallback_svg(task)
+        print(f"  Task {task_id} failed: {e}")
+        return {
+            "subagent_results": {task_id: ""},
+            "subagent_metadata": {
+                task_id: {"status": "failed", "error": str(e), "sources": [], "metrics": {}},
+            },
+        }
 
 
-def generate_fallback_svg(task):
-    description = task.get("content_description", "Visualization")[:50]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">
-  <rect width="400" height="200" fill="#f0f0f0" rx="10"/>
-  <text x="200" y="100" text-anchor="middle" font-family="Arial" font-size="14" fill="#666">
-    {description}
-  </text>
-  <text x="200" y="130" text-anchor="middle" font-family="Arial" font-size="10" fill="#999">
-    (Generation failed - placeholder)
-  </text>
-</svg>'''
+def _save_svg(svg_content, output_dir, task_id):
+    svg_content = resolve_matplotlib_refs(svg_content)
+    svg_path = Path(output_dir) / "elements" / "svg" / f"{task_id}.svg"
+    svg_path.parent.mkdir(parents=True, exist_ok=True)
+    svg_path.write_text(svg_content)
+    png_path = Path(output_dir) / "elements" / "png" / f"{task_id}.png"
+    png_path.parent.mkdir(parents=True, exist_ok=True)
+    convert_svg_to_png(svg_content, str(png_path))
+
+
+def _invoke_agent(agent, messages, recursion_limit, task_id="?"):
+    all_messages = list(messages)
+    step = 0
+    for chunk in agent.stream({"messages": messages}, config={"recursion_limit": recursion_limit}):
+        for _, node_state in chunk.items():
+            step += 1
+            new_msgs = node_state.get("messages", [])
+            all_messages.extend(new_msgs)
+            for msg in new_msgs:
+                msg_type = type(msg).__name__
+                if msg_type == 'AIMessage' and hasattr(msg, 'tool_calls') and msg.tool_calls:
+                    print(f"  [{task_id}] step {step}: calling {', '.join(tc['name'] for tc in msg.tool_calls)}", flush=True)
+                elif msg_type == 'ToolMessage':
+                    status = "ok" if msg.status != "error" else "ERROR"
+                    print(f"  [{task_id}] step {step}: tool result ({status}): {str(msg.content)[:80].replace(chr(10), ' ')}...", flush=True)
+                elif msg_type == 'AIMessage' and msg.content:
+                    content_len = len(str(msg.content))
+                    has_svg = '<svg' in str(msg.content).lower()
+                    print(f"  [{task_id}] step {step}: response ({content_len} chars{', has SVG' if has_svg else ''})", flush=True)
+    return all_messages

@@ -1,32 +1,31 @@
-from langgraph.graph import StateGraph, END
+from langgraph.graph import END, StateGraph
 from langgraph.types import Send
 
 from graphs.state import InfographicState
-from nodes import orchestrator, subagent, synthesize, judge, collect_sources
+from nodes import judge, orchestrator, subagent, synthesizer
+
 
 def spawn_subagents(state):
     tasks = state.get("visualization_tasks", [])
     return [Send("execute_subagent", {"task": task, **state}) for task in tasks]
 
+
 def create_infographic_workflow():
     workflow = StateGraph(InfographicState)
-    
-    workflow.add_node("plan", orchestrator)
-    workflow.add_node("execute_subagent", subagent)
-    workflow.add_node("collect_sources", collect_sources)
-    workflow.add_node("synthesize", synthesize)
-    workflow.add_node("judge", judge)
-    
+
+    workflow.add_node("plan", orchestrator.plan)
+    workflow.add_node("execute_subagent", subagent.execute)
+    workflow.add_node("synthesize", synthesizer.synthesize)
+    workflow.add_node("evaluate_candidates", judge.evaluate)
+    workflow.add_node("select_best", judge.select)
+
     workflow.set_entry_point("plan")
-    
-    workflow.add_conditional_edges(
-        "plan",
-        spawn_subagents
-    )
-    
-    workflow.add_edge("execute_subagent", "collect_sources")
-    workflow.add_edge("collect_sources", "synthesize")
-    workflow.add_edge("synthesize", "judge")
-    workflow.add_edge("judge", END)
-    
+
+    workflow.add_conditional_edges("plan", spawn_subagents)
+
+    workflow.add_edge("execute_subagent", "synthesize")
+    workflow.add_edge("synthesize", "evaluate_candidates")
+    workflow.add_edge("evaluate_candidates", "select_best")
+    workflow.add_edge("select_best", END)
+
     return workflow.compile()

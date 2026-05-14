@@ -1,65 +1,35 @@
-from tavily import TavilyClient
 from langchain_core.tools import Tool
+from tavily import TavilyClient
+
 from utils.config_loader import ConfigLoader
 from tools.tool_wrapper import standardize_tool_response, with_retry
 
-_collected_sources = []
-_current_task_id = None
-
-def set_current_task_id(task_id: str):
-    """Set the current task ID for source attribution"""
-    global _current_task_id
-    _current_task_id = task_id
-
-def get_current_task_id():
-    """Get the current task ID"""
-    return _current_task_id
-
-def get_collected_sources():
-    """Get all collected sources with their task attribution"""
-    return _collected_sources.copy()
-
-def clear_collected_sources():
-    """Clear all collected sources"""
-    _collected_sources.clear()
-    global _current_task_id
-    _current_task_id = None
 
 @standardize_tool_response
 @with_retry(max_attempts=3, delay=1.0)
-def search_web_for_factual_information(search_query: str, max_results: int = 5):
+def _search_web(search_query: str, max_results: int = 4):
     config = ConfigLoader()
     api_key = config.get("api", "tavily_api_key")
-    
-    if not api_key or api_key == "tvly-your-tavily-api-key-here":
-        raise ValueError(
-            "Tavily API key is required but not configured. "
-            "Please set 'tavily_api_key' in config.toml under [api] section."
-        )
-    
-    tavily_client = TavilyClient(api_key=api_key)
-    search_response = tavily_client.search(query=search_query, max_results=max_results)
-    
-    formatted_results = []
-    for result in search_response.get("results", []):
-        source = {
-            "title": result.get("title", ""),
-            "content": result.get("content", ""),
-            "source_url": result.get("url", ""),
-            "task_id": _current_task_id
-        }
-        formatted_results.append(source)
-        
-        # Only add to collected sources if not already present (check by URL and task)
-        if not any(s.get("source_url") == source["source_url"] and s.get("task_id") == source["task_id"] 
-                   for s in _collected_sources):
-            _collected_sources.append(source)
-    
-    return formatted_results
+    if not api_key or api_key.startswith("your_"):
+        raise ValueError("Tavily API key not configured. Set 'tavily_api_key' in config.toml under [api].")
+
+    client = TavilyClient(api_key=api_key)
+    response = client.search(query=search_query, max_results=max_results, include_answer=True)
+
+    results = []
+    for r in response.get("results", []):
+        content = r.get("content", "")
+        results.append({
+            "title": r.get("title", ""),
+            "content": content[:800] + ("..." if len(content) > 800 else ""),
+            "source_url": r.get("url", ""),
+        })
+
+    return {"answer": response.get("answer", ""), "sources": results}
 
 
 search_web_for_factual_grounding = Tool(
     name="search_web_for_factual_grounding",
-    description="Search the web using Tavily API to find factual information, verify claims, and ground visualizations in real data. Returns list of relevant results with titles, content snippets, and source URLs.",
-    func=lambda query: search_web_for_factual_information(query)
+    description="Search the web using Tavily to find factual information and ground visualizations in real data. Returns a summary answer and source list with URLs.",
+    func=_search_web,
 )

@@ -1,21 +1,16 @@
-Analyze this infographic element for visual quality. Provide feedback in the following JSON format:
+You are chart quality reviewer.
+
+Respond in this JSON format:
 
 {
-  "alignment_issues": ["list of any alignment, spacing, or positioning problems"],
+  "alignment_issues": ["list specific elements that overlap, clip, or are misaligned"],
   "visual_quality": {
-    "colors": "assessment of color usage and contrast",
-    "typography": "assessment of text readability and font choices",
-    "layout": "assessment of element arrangement and spacing",
-    "data_clarity": "if data visualization, how clear and readable is the data"
+    "colors": "are colors distinguishable? is contrast sufficient for all text?",
+    "typography": "can ALL text be read at normal zoom? any overlapping labels?",
+    "layout": "is anything cut off, cramped, or wasting space?",
+    "data_clarity": "can the viewer extract the data story at a glance?"
   },
-  "suggestions": ["specific actionable improvements to make"],
-  "overall_score": <number from 1-10>,
-  "strengths": ["what works well in this design"]
+  "suggestions": ["specific matplotlib code fixes, e.g. 'rotate x-labels 45°', 'increase figsize to (18,12)', 'reduce to top 8 categories'"],
+  "overall_score": <1-10>,
+  "strengths": ["what works well"]
 }
-
-Focus on practical issues that can be fixed in the SVG code, such as:
-- Text alignment and positioning
-- Color contrast and readability
-- Spacing and padding issues
-- Data visualization clarity
-- Overall visual balance

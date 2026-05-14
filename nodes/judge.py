@@ -1,122 +1,109 @@
-from utils.llm_factory import create_llm
-from utils.config_loader import ConfigLoader
-from utils.prompt_loader import PromptLoader
-from langchain_core.messages import HumanMessage
-from pydantic import BaseModel, Field
 import base64
+import json
 from pathlib import Path
 from shutil import copy2
-import json
+
+from langchain_core.messages import HumanMessage
+from pydantic import BaseModel, Field
+
+from utils.config_loader import ConfigLoader
+from utils.llm_factory import create_llm
+from utils.prompt_loader import load_prompt
 
 
-class JudgeEvaluation(BaseModel):
-    effectiveness: int = Field(ge=1, le=5)
-    visual_quality: int = Field(ge=1, le=5)
-    creativity: int = Field(ge=1, le=5)
+class CandidateScore(BaseModel):
+    candidate_index: int = Field(ge=0)
+    usefulness: int = Field(ge=1, le=5)
+    legibility: int = Field(ge=1, le=5)
+    design: int = Field(ge=1, le=5)
+    aesthetics: int = Field(ge=1, le=5)
     reasoning: str
 
 
-def judge(state):
-    config = ConfigLoader()
-    
+class ComparativeEvaluation(BaseModel):
+    evaluations: list[CandidateScore]
+
+
+def evaluate(state):
     query = state.get("query", "")
     candidate_paths = state.get("candidate_paths", [])
-    output_dir = state.get("output_dir", "outputs/current")
-    
     if not candidate_paths:
-        raise ValueError("No candidate infographics to judge")
-    
-    evaluation_result = evaluate_infographics(query, candidate_paths, config)
-    
-    best_indices = evaluation_result["best_indices"]
-    
-    output_path = Path(output_dir)
-    selected_dir = output_path / "selected"
-    selected_dir.mkdir(parents=True, exist_ok=True)
-    
-    selected_paths = []
-    for idx in best_indices:
-        candidate_path = candidate_paths[idx]
-        if len(best_indices) == 1:
-            selected_path = selected_dir / "infographic.png"
-        else:
-            selected_path = selected_dir / f"infographic_{idx + 1}.png"
-        
-        copy2(candidate_path, selected_path)
-        selected_paths.append(str(selected_path))
-    
-    scores_path = output_path / "scores.json"
-    with open(scores_path, 'w') as f:
-        json.dump(evaluation_result, f, indent=2)
-    
-    state["final_image_path"] = selected_paths[0]
-    state["final_png_path"] = selected_paths[0]
-    state["selected_paths"] = selected_paths
-    state["judgment"] = evaluation_result
-    state["needs_judgment"] = False
-    
-    return state
+        raise ValueError("No candidate_paths provided for evaluation")
 
-
-def evaluate_infographics(query: str, infographic_paths: list[str], config: ConfigLoader) -> dict:
-    evaluations = []
-    
-    for idx, image_path in enumerate(infographic_paths):
-        score = _evaluate_single_infographic(query, image_path, idx + 1, config)
-        evaluations.append({
-            "index": idx,
-            "path": image_path,
-            "score": score
-        })
-    
-    max_score = max(evaluations, key=lambda x: x["score"]["total_score"])["score"]["total_score"]
-    best_evaluations = [e for e in evaluations if e["score"]["total_score"] == max_score]
-    
-    return {
-        "evaluations": evaluations,
-        "best_indices": [e["index"] for e in best_evaluations],
-        "best_paths": [e["path"] for e in best_evaluations],
-        "best_score": best_evaluations[0]["score"],
-        "is_tie": len(best_evaluations) > 1
-    }
-
-
-def _evaluate_single_infographic(query: str, image_path: str, number: int, config: ConfigLoader) -> dict:
-    prompt_loader = PromptLoader()
+    config = ConfigLoader()
     llm = create_llm(
         "judge",
         max_tokens=config.get("agents", "judge", "max_tokens", default=4096),
-        temperature=config.get("agents", "judge", "temperature", default=0.1)
+        temperature=config.get("agents", "judge", "temperature", default=0.1),
     )
-    
-    structured_llm = llm.with_structured_output(JudgeEvaluation)
-    
-    with open(image_path, "rb") as f:
-        image_data = base64.b64encode(f.read()).decode("utf-8")
-    
-    prompt = prompt_loader.load("judge/main.jinja", query=query, number=number)
-    
-    message = HumanMessage(content=[
-        {
-            "type": "text",
-            "text": prompt
-        },
-        {
-            "type": "image_url",
-            "image_url": {
-                "url": f"data:image/png;base64,{image_data}",
-                "detail": "high"
-            }
+
+    prompt = load_prompt("judge/main.jinja", query=query, num_candidates=len(candidate_paths))
+    content = [{"type": "text", "text": prompt}]
+    for idx, path in enumerate(candidate_paths):
+        content.append({"type": "text", "text": f"\n--- CANDIDATE {idx + 1} ---"})
+        image_b64 = base64.b64encode(open(path, "rb").read()).decode("utf-8")
+        content.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{image_b64}", "detail": "high"}})
+
+    raw_result = llm.with_structured_output(ComparativeEvaluation, include_raw=True).invoke([HumanMessage(content=content)])
+    raw_message = raw_result["raw"]
+
+    judge_usage = {}
+    if hasattr(raw_message, "usage_metadata") and raw_message.usage_metadata:
+        judge_usage = {
+            "input_tokens": raw_message.usage_metadata.get("input_tokens", 0),
+            "output_tokens": raw_message.usage_metadata.get("output_tokens", 0),
+            "total_tokens": raw_message.usage_metadata.get("total_tokens", 0),
         }
-    ])
-    
-    evaluation = structured_llm.invoke([message])
-    result = evaluation.model_dump()
-    
-    result["total_score"] = sum([
-        result["effectiveness"],
-        result["visual_quality"],
-        result["creativity"]
-    ])
-    
-    return result
+
+    evaluations = []
+    for ev in raw_result["parsed"].evaluations:
+        r = ev.model_dump()
+        idx = r["candidate_index"] - 1
+        if idx < 0 or idx >= len(candidate_paths):
+            continue
+        evaluations.append({
+            "index": idx,
+            "path": candidate_paths[idx],
+            "score": {
+                "usefulness": r["usefulness"],
+                "legibility": r["legibility"],
+                "design": r["design"],
+                "aesthetics": r["aesthetics"],
+                "reasoning": r["reasoning"],
+                "total_score": r["usefulness"] + r["legibility"] + r["design"] + r["aesthetics"],
+            },
+        })
+
+    return {"evaluations": evaluations, "judge_usage": judge_usage}
+
+
+def select(state):
+    evaluations = sorted(state.get("evaluations", []), key=lambda x: x["index"])
+    output_dir = state.get("output_dir", "outputs/current")
+    if not evaluations:
+        raise ValueError("No evaluations to select from")
+
+    max_score = max(e["score"]["total_score"] for e in evaluations)
+    best = [e for e in evaluations if e["score"]["total_score"] == max_score]
+
+    selected_dir = Path(output_dir) / "selected"
+    selected_dir.mkdir(parents=True, exist_ok=True)
+
+    selected_paths = []
+    for e in best:
+        dest = selected_dir / ("infographic.png" if len(best) == 1 else f"infographic_{e['index'] + 1}.png")
+        copy2(e["path"], dest)
+        selected_paths.append(str(dest))
+
+    judgment = {
+        "evaluations": evaluations,
+        "best_indices": [e["index"] for e in best],
+        "best_paths": [e["path"] for e in best],
+        "best_score": best[0]["score"],
+        "is_tie": len(best) > 1,
+    }
+
+    with open(Path(output_dir) / "scores.json", 'w') as f:
+        json.dump(judgment, f, indent=2)
+
+    return {"final_image_path": selected_paths[0], "judgment": judgment}
